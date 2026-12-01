@@ -751,9 +751,13 @@ export function HomePage({ locale }: HomePageProps) {
                     {section.description}
                   </p>
 
-                  {section.id === "encyclopedia" ? (
+                  {section.id === "encyclopedia" || section.id === "music-theory" ? (
                     <Link
-                      href={`/${locale}/encyclopedia`}
+                      href={
+                        section.id === "encyclopedia"
+                          ? `/${locale}/encyclopedia`
+                          : `/${locale}/music-theory`
+                      }
                       className="mt-7 inline-flex items-center gap-3 rounded-full bg-[var(--md-sys-color-secondary-container)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-secondary-container)] transition-all hover:gap-4"
                     >
                       {t.common.learnMore}
@@ -913,9 +917,10 @@ export function HomePage({ locale }: HomePageProps) {
                 ) : section.id === "music-theory" ? (
                   <div className="grid grid-cols-2 gap-4 sm:gap-5">
                     {section.labels.map((label, index) => (
-                      <div
+                      <Link
                         key={label}
-                        className="group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-3xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-52 sm:p-7"
+                        href={`/${locale}/music-theory`}
+                        className="group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-3xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--md-sys-color-primary)] sm:min-h-52 sm:p-7"
                       >
                         <div
                           aria-hidden="true"
@@ -947,7 +952,7 @@ export function HomePage({ locale }: HomePageProps) {
                             style={{ backgroundColor: section.color }}
                           />
                         </div>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 ) : (
