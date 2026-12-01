@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -20,9 +21,7 @@ import {
   getCourseEstimatedMinutes,
   getCourseLessonCount,
 } from "../../lib/music-theory/courses";
-import {
-  loadCourseProgress,
-} from "../../lib/music-theory/progress";
+import { loadCourseProgress } from "../../lib/music-theory/progress";
 import type { CourseProgress } from "../../lib/music-theory/types";
 
 import { CourseCard } from "./course-card";
@@ -165,9 +164,10 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
     allLessons.some((lesson) => lesson.id === id),
   ).length;
 
-  const completion = totalLessons > 0
-    ? Math.min(100, Math.round((completedCount / totalLessons) * 100))
-    : 0;
+  const completion =
+    totalLessons > 0
+      ? Math.min(100, Math.round((completedCount / totalLessons) * 100))
+      : 0;
 
   const recentLesson = (() => {
     if (!progress.lastVisitedLesson) {
@@ -199,12 +199,16 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
       }}
     >
       <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-8 sm:px-8 lg:px-10">
+        {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-8 flex items-center gap-2 text-sm"
+          className="mb-12 flex items-center gap-2 text-sm"
           style={{ color: "var(--md-sys-color-on-surface-variant)" }}
         >
-          <Link href={`/${locale}`} className="transition-colors hover:underline">
+          <Link
+            href={`/${locale}`}
+            className="transition-colors hover:underline"
+          >
             GCGS Vocaloid Club
           </Link>
           <span aria-hidden="true">/</span>
@@ -213,48 +217,30 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
           </span>
         </nav>
 
-        <section
-          className="relative isolate overflow-hidden rounded-[32px] px-6 py-10 sm:px-10 sm:py-14 lg:px-14"
-          style={{
-            background: "var(--md-sys-color-primary-container)",
-            color: "var(--md-sys-color-on-primary-container)",
-          }}
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-30 blur-3xl"
-            style={{ background: "var(--md-sys-color-primary)" }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 right-1/4 h-64 w-64 rounded-full opacity-20 blur-3xl"
-            style={{ background: "var(--md-sys-color-tertiary)" }}
-          />
+        {/* Hero */}
+        <section className="border-b border-[var(--md-sys-color-outline-variant)] pb-12 sm:pb-14">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
+            <Music2 size={15} />
+            {t.eyebrow}
+          </div>
 
-          <div className="relative max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-current/20 px-3 py-1.5 text-xs font-semibold">
-              <Music2 size={14} />
-              {t.eyebrow}
-            </div>
-
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          <div className="mt-7 max-w-4xl">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
               {t.title}
             </h1>
-            <p className="mt-3 text-lg font-semibold opacity-90 sm:text-xl">
+
+            <p className="mt-4 text-lg font-semibold sm:text-xl">
               {t.subtitle}
             </p>
-            <p className="mt-5 max-w-2xl text-sm leading-7 opacity-85 sm:text-base sm:leading-8">
+
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-base">
               {t.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
                 href="#curriculum"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-opacity hover:opacity-90"
-                style={{
-                  background: "var(--md-sys-color-primary)",
-                  color: "var(--md-sys-color-on-primary)",
-                }}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition-opacity hover:opacity-90"
               >
                 <GraduationCap size={18} />
                 {t.startLearning}
@@ -263,94 +249,69 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
 
               <Link
                 href={`/${locale}/music-theory/glossary`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-current/30 px-5 py-3 text-sm font-semibold transition-colors hover:bg-black/5"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--md-sys-color-on-surface-variant)] transition-colors hover:text-[var(--md-sys-color-primary)]"
               >
                 <Library size={18} />
                 {t.glossary}
+                <ArrowRight size={15} />
               </Link>
             </div>
           </div>
         </section>
 
+        {/* Statistics */}
         <section
-          aria-label={t.progressTitle}
-          className="mt-7 grid gap-4 sm:grid-cols-3"
+          aria-label={t.curriculum}
+          className="grid grid-cols-1 divide-y divide-[var(--md-sys-color-outline-variant)] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
-          <div
-            className="rounded-3xl p-5"
-            style={{ background: "var(--md-sys-color-surface-container)" }}
-          >
-            <div
-              className="mb-3 flex items-center gap-2 text-sm"
-              style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-            >
+          <div className="py-6 sm:pr-8">
+            <div className="flex items-center gap-2 text-sm text-[var(--md-sys-color-on-surface-variant)]">
               <BookOpen size={17} />
               {t.totalLessons}
             </div>
-            <p className="text-3xl font-bold tabular-nums">{totalLessons}</p>
+            <p className="mt-3 text-3xl font-bold tabular-nums">
+              {totalLessons}
+            </p>
           </div>
 
-          <div
-            className="rounded-3xl p-5"
-            style={{ background: "var(--md-sys-color-surface-container)" }}
-          >
-            <div
-              className="mb-3 flex items-center gap-2 text-sm"
-              style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-            >
+          <div className="py-6 sm:px-8">
+            <div className="flex items-center gap-2 text-sm text-[var(--md-sys-color-on-surface-variant)]">
               <Clock3 size={17} />
               {t.estimatedTime}
             </div>
-            <p className="text-3xl font-bold tabular-nums">
+            <p className="mt-3 text-3xl font-bold tabular-nums">
               {formatDuration(totalMinutes, locale)}
             </p>
           </div>
 
-          <div
-            className="rounded-3xl p-5"
-            style={{ background: "var(--md-sys-color-surface-container)" }}
-          >
-            <div
-              className="mb-3 flex items-center gap-2 text-sm"
-              style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-            >
+          <div className="py-6 sm:pl-8">
+            <div className="flex items-center gap-2 text-sm text-[var(--md-sys-color-on-surface-variant)]">
               <GraduationCap size={17} />
               {t.stages}
             </div>
-            <p className="text-3xl font-bold tabular-nums">
+            <p className="mt-3 text-3xl font-bold tabular-nums">
               {courseStages.length}
             </p>
           </div>
         </section>
 
-        <section
-          className="mt-10 rounded-[28px] border p-6 sm:p-8"
-          style={{
-            background: "var(--md-sys-color-surface-container-low)",
-            borderColor: "var(--md-sys-color-outline-variant)",
-          }}
-        >
+        {/* Learning progress */}
+        <section className="mt-8 border-y border-[var(--md-sys-color-outline-variant)] py-7 sm:py-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold">{t.progressTitle}</h2>
-              <p
-                className="mt-2 text-sm"
-                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-              >
+              <p className="mt-2 text-sm text-[var(--md-sys-color-on-surface-variant)]">
                 {t.progressDescription}
               </p>
             </div>
-            <span
-              className="text-2xl font-bold tabular-nums"
-              style={{ color: "var(--md-sys-color-primary)" }}
-            >
+
+            <span className="text-2xl font-bold tabular-nums text-[var(--md-sys-color-primary)]">
               {progressReady ? `${completion}%` : "—"}
             </span>
           </div>
 
           <div
-            className="mt-5 h-3 overflow-hidden rounded-full"
-            style={{ background: "var(--md-sys-color-surface-container-highest)" }}
+            className="mt-6 h-2 overflow-hidden rounded-full bg-[var(--md-sys-color-surface-container-highest)]"
             role="progressbar"
             aria-label={t.progressTitle}
             aria-valuenow={progressReady ? completion : 0}
@@ -367,34 +328,28 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
-              {progressReady ? `${completedCount} / ${totalLessons} ${t.completed}` : " "}
+            <span className="text-[var(--md-sys-color-on-surface-variant)]">
+              {progressReady
+                ? `${completedCount} / ${totalLessons} ${t.completed}`
+                : " "}
             </span>
-            <span
-              className="font-medium"
-              style={{ color: "var(--md-sys-color-primary)" }}
-            >
+            <span className="font-medium text-[var(--md-sys-color-primary)]">
               {t.remaining}
             </span>
           </div>
         </section>
 
-        <section className="mt-10">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        {/* Curriculum */}
+        <section className="mt-14">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p
-                className="mb-2 text-xs font-bold uppercase tracking-[0.18em]"
-                style={{ color: "var(--md-sys-color-primary)" }}
-              >
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--md-sys-color-primary)]">
                 {t.eyebrow}
               </p>
               <h2 className="text-2xl font-bold sm:text-3xl">
                 {t.curriculum}
               </h2>
-              <p
-                className="mt-2 text-sm leading-6"
-                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-              >
+              <p className="mt-2 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
                 {t.curriculumDescription}
               </p>
             </div>
@@ -421,51 +376,31 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
           </div>
         </section>
 
-        <section
-          className="mt-10 overflow-hidden rounded-[28px] border p-6 sm:p-8"
-          style={{
-            background: "var(--md-sys-color-surface-container)",
-            borderColor: "var(--md-sys-color-outline-variant)",
-          }}
-        >
-          <div className="flex items-start gap-4">
-            <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
-              style={{
-                background: "var(--md-sys-color-secondary-container)",
-                color: "var(--md-sys-color-on-secondary-container)",
-              }}
-            >
-              <PlayCircle size={25} />
+        {/* Continue learning */}
+        <section className="mt-14 border-t border-[var(--md-sys-color-outline-variant)] pt-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
+              <PlayCircle size={23} />
             </div>
 
             <div className="min-w-0 flex-1">
-              <h2 className="text-lg font-bold">{t.continueTitle}</h2>
-              <p
-                className="mt-2 text-sm leading-6"
-                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-              >
+              <h2 className="text-xl font-bold">{t.continueTitle}</h2>
+              <p className="mt-2 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
                 {t.continueDescription}
               </p>
 
               {recentLesson ? (
                 <div className="mt-5">
-                  <p
-                    className="text-xs font-medium"
-                    style={{ color: "var(--md-sys-color-primary)" }}
-                  >
+                  <p className="text-xs font-medium text-[var(--md-sys-color-primary)]">
                     {recentLesson.stage.title[locale]}
                   </p>
-                  <p className="mt-1 font-semibold">
+                  <p className="mt-2 text-base font-semibold">
                     {recentLesson.lesson.title[locale]}
                   </p>
+
                   <Link
                     href={`/${locale}/music-theory/${recentLesson.stage.id}/${recentLesson.lesson.id}`}
-                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
-                    style={{
-                      background: "var(--md-sys-color-primary)",
-                      color: "var(--md-sys-color-on-primary)",
-                    }}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition-opacity hover:opacity-90"
                   >
                     {t.continueButton}
                     <ArrowRight size={17} />
@@ -473,20 +408,14 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
                 </div>
               ) : (
                 <div className="mt-5">
-                  <p
-                    className="text-sm"
-                    style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-                  >
+                  <p className="text-sm text-[var(--md-sys-color-on-surface-variant)]">
                     {t.noRecentDescription}
                   </p>
+
                   {firstLesson && (
                     <Link
                       href={`/${locale}/music-theory/${firstStage.id}/${firstLesson.id}`}
-                      className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
-                      style={{
-                        background: "var(--md-sys-color-primary)",
-                        color: "var(--md-sys-color-on-primary)",
-                      }}
+                      className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition-opacity hover:opacity-90"
                     >
                       {t.explore}
                       <ArrowRight size={17} />
@@ -498,13 +427,8 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
           </div>
         </section>
 
-        <footer
-          className="mt-12 border-t pt-7 text-center text-sm"
-          style={{
-            borderColor: "var(--md-sys-color-outline-variant)",
-            color: "var(--md-sys-color-on-surface-variant)",
-          }}
-        >
+        {/* Footer */}
+        <footer className="mt-14 border-t border-[var(--md-sys-color-outline-variant)] pt-7 text-center text-sm text-[var(--md-sys-color-on-surface-variant)]">
           <div className="mb-2 flex items-center justify-center gap-2">
             <CheckCircle2 size={16} />
             {t.footer}

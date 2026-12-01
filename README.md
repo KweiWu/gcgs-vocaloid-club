@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GCGS Vocaloid Club — Material You homepage update
 
-## Getting Started
+This update contains four files:
 
-First, run the development server:
+- `app/components/home-page.tsx`: Material 3 top app bar, desktop Navigation Rail, mobile Navigation Bar, scroll-aware active section, adaptive layout, and semantic typography.
+- `app/components/singer-theme-selector.tsx`: keeps singer theme selection, light/dark/system mode, favorites, and reset. Removes the Palette Lab / 色彩实验室 interface and palette comparison grid.
+- `app/lib/theme-engine.ts`: replaces the previous HSL approximation with the official Material Color Utilities HCT / Dynamic Color generator and checks on-colour pairs for WCAG AA (4.5:1).
+- `app/globals.css.append.css`: append-only typography, state-layer, and button interaction styles. Do not replace `app/globals.css` with this patch.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Apply
+
+Run from the project root in PowerShell:
+
+```powershell
+npm install @material/material-color-utilities@0.4.0
+Expand-Archive -Path .\material-you-homepage-update.zip -DestinationPath . -Force
+Get-Content .\app\globals.css.append.css -Raw | Add-Content .\app\globals.css -Encoding utf8
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Append the CSS patch only once. The archive replaces the three matching source files and adds `app/globals.css.append.css` as the patch source.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verify
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The three TypeScript files passed a syntax check and a lightweight type-check with local module stubs. They have not yet been built against the full project dependency graph, so run the verification commands above before deploying.

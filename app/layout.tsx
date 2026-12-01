@@ -1,8 +1,8 @@
-
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 
 import "./globals.css";
 import { ThemeProvider } from "./components/theme-provider";
+import { SiteNavigationShell } from "./components/site-navigation-shell";
 
 const siteName = "广东碧桂园学校 Vocaloid 社团";
 
@@ -72,7 +72,9 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <body className="min-h-full">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SiteNavigationShell>{children}</SiteNavigationShell>
+        </ThemeProvider>
       </body>
     </html>
   );

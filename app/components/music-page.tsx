@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -54,7 +55,8 @@ const copy = {
   en: {
     eyebrow: "GCGS VOCALOID CLUB · MUSIC ARCHIVE",
     title: "Music Archive",
-    subtitle: "Explore music created through different voices, artists, and synthesis technologies.",
+    subtitle:
+      "Explore music created through different voices, artists, and synthesis technologies.",
     back: "Back to Home",
     search: "Search songs, creators, voices, or tags...",
     allEngines: "All Engines",
@@ -73,14 +75,16 @@ const copy = {
     official: "Official Upload",
     reference: "Reference",
     explore: "Explore Song",
-    sourceNote: "Song information is compiled from public references. Upload links lead to the original creators' publications.",
+    sourceNote:
+      "Song information is compiled from public references. Upload links lead to the original creators' publications.",
     emptyTag: "Music",
     clear: "Clear Filters",
   },
   ja: {
     eyebrow: "GCGS VOCALOID CLUB · MUSIC ARCHIVE",
     title: "楽曲アーカイブ",
-    subtitle: "さまざまな歌声、クリエイター、音声合成技術から生まれた作品を探しましょう。",
+    subtitle:
+      "さまざまな歌声、クリエイター、音声合成技術から生まれた作品を探しましょう。",
     back: "ホームに戻る",
     search: "楽曲・クリエイター・歌声・タグを検索...",
     allEngines: "すべてのエンジン",
@@ -99,7 +103,8 @@ const copy = {
     official: "公式投稿",
     reference: "参考資料",
     explore: "楽曲の詳細を見る",
-    sourceNote: "楽曲情報は公開資料をもとに整理しています。投稿リンクは原作者による公開ページです。",
+    sourceNote:
+      "楽曲情報は公開資料をもとに整理しています。投稿リンクは原作者による公開ページです。",
     emptyTag: "音楽作品",
     clear: "フィルターを解除",
   },
@@ -181,118 +186,143 @@ export function MusicPage({ locale }: MusicPageProps) {
     setSort("latest");
   };
 
+  const hasActiveFilters =
+    search.trim() !== "" ||
+    engine !== "all" ||
+    language !== "all" ||
+    sort !== "latest";
+
   return (
     <main className="min-h-screen bg-[var(--md-sys-color-background)] text-[var(--md-sys-color-on-background)]">
       <div className="mx-auto max-w-7xl px-5 pb-24 pt-8 sm:px-8 lg:px-10">
         <Link
           href={`/${locale}`}
-          className="mb-10 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)] transition hover:bg-[var(--md-sys-color-surface-container)]"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)] transition hover:bg-[var(--md-sys-color-surface-container)]"
         >
           <ArrowLeft size={16} />
           {t.back}
         </Link>
 
-        <section className="relative mb-10 overflow-hidden rounded-[2rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-7 sm:p-12">
-          <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-[var(--gcgs-accent-pink)] opacity-10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-[var(--gcgs-accent-blue)] opacity-10 blur-3xl" />
+        {/* Hero */}
+        <section className="mb-14 border-b border-[var(--md-sys-color-outline-variant)] pb-10 sm:pb-12">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
+            <Music2 size={15} />
+            {t.eyebrow}
+          </div>
 
-          <div className="relative max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-1.5 text-xs font-semibold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
-              <Music2 size={14} />
-              {t.eyebrow}
+          <div className="mt-6 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-3xl">
+              <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+                {t.title}
+              </h1>
+
+              <p className="mt-5 max-w-2xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
+                {t.subtitle}
+              </p>
             </div>
 
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-              {t.title}
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
-              {t.subtitle}
-            </p>
-
-            <div className="mt-8 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
-                <Music2 size={23} />
-              </div>
-              <div>
-                <div className="text-2xl font-bold tabular-nums">
-                  {musicSongs.length}
-                </div>
-                <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                  {t.results}
-                </div>
-              </div>
+            <div className="flex shrink-0 items-end gap-3 md:pb-1">
+              <span className="text-5xl font-bold leading-none tracking-tight tabular-nums text-[var(--md-sys-color-primary)]">
+                {musicSongs.length}
+              </span>
+              <span className="pb-1 text-sm text-[var(--md-sys-color-on-surface-variant)]">
+                {t.results}
+              </span>
             </div>
           </div>
         </section>
 
-        <section className="mb-8 rounded-[1.75rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] p-5 sm:p-6">
-          <div className="mb-5 flex items-center gap-2 text-sm font-semibold">
-            <SlidersHorizontal size={17} />
-            {locale === "zh-CN"
-              ? "搜索与筛选"
-              : locale === "ja"
-                ? "検索と絞り込み"
-                : "Search & Filters"}
+        {/* Search and filters */}
+        <section className="mb-14">
+          <div className="mb-6 flex items-center gap-2">
+            <SlidersHorizontal
+              size={17}
+              className="text-[var(--md-sys-color-primary)]"
+            />
+            <h2 className="text-sm font-semibold">
+              {locale === "zh-CN"
+                ? "搜索与筛选"
+                : locale === "ja"
+                  ? "検索と絞り込み"
+                  : "Search & Filters"}
+            </h2>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="relative sm:col-span-2">
               <Search
                 size={18}
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--md-sys-color-on-surface-variant)]"
+                className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[var(--md-sys-color-on-surface-variant)]"
               />
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={t.search}
-                className="h-12 w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] pl-11 pr-4 text-sm outline-none transition focus:border-[var(--md-sys-color-primary)]"
+                aria-label={t.search}
+                className="h-12 w-full border-b border-[var(--md-sys-color-outline-variant)] bg-transparent pl-8 pr-3 text-sm outline-none transition placeholder:text-[var(--md-sys-color-on-surface-variant)] focus:border-b-2 focus:border-[var(--md-sys-color-primary)]"
               />
             </div>
 
-            <select
-              value={engine}
-              onChange={(event) =>
-                setEngine(event.target.value as MusicEngine | "all")
-              }
-              className="h-12 rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-4 text-sm outline-none focus:border-[var(--md-sys-color-primary)]"
-              aria-label={t.engine}
-            >
-              <option value="all">{t.allEngines}</option>
-              {musicEngineOptions.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <label
+                htmlFor="music-engine-filter"
+                className="mb-1 block text-xs text-[var(--md-sys-color-on-surface-variant)]"
+              >
+                {t.engine}
+              </label>
+              <select
+                id="music-engine-filter"
+                value={engine}
+                onChange={(event) =>
+                  setEngine(event.target.value as MusicEngine | "all")
+                }
+                className="h-10 w-full border-b border-[var(--md-sys-color-outline-variant)] bg-transparent text-sm outline-none transition focus:border-b-2 focus:border-[var(--md-sys-color-primary)]"
+              >
+                <option value="all">{t.allEngines}</option>
+                {musicEngineOptions.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <select
-              value={language}
-              onChange={(event) =>
-                setLanguage(event.target.value as MusicLanguage | "all")
-              }
-              className="h-12 rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-4 text-sm outline-none focus:border-[var(--md-sys-color-primary)]"
-              aria-label={t.language}
-            >
-              <option value="all">{t.allLanguages}</option>
-              {musicLanguageOptions.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.labels[locale]}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <label
+                htmlFor="music-language-filter"
+                className="mb-1 block text-xs text-[var(--md-sys-color-on-surface-variant)]"
+              >
+                {t.language}
+              </label>
+              <select
+                id="music-language-filter"
+                value={language}
+                onChange={(event) =>
+                  setLanguage(event.target.value as MusicLanguage | "all")
+                }
+                className="h-10 w-full border-b border-[var(--md-sys-color-outline-variant)] bg-transparent text-sm outline-none transition focus:border-b-2 focus:border-[var(--md-sys-color-primary)]"
+              >
+                <option value="all">{t.allLanguages}</option>
+                {musicLanguageOptions.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.labels[locale]}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-[var(--md-sys-color-on-surface-variant)]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--md-sys-color-outline-variant)] pt-4">
+            <div className="flex items-center gap-3 text-xs text-[var(--md-sys-color-on-surface-variant)]">
               <ArrowDownAZ size={15} />
-              <span>{locale === "zh-CN" ? "排序方式" : locale === "ja" ? "並び替え" : "Sort by"}</span>
+              <label htmlFor="music-sort">{locale === "zh-CN" ? "排序方式" : locale === "ja" ? "並び替え" : "Sort by"}</label>
               <select
+                id="music-sort"
                 value={sort}
                 onChange={(event) =>
                   setSort(event.target.value as typeof sort)
                 }
-                className="rounded-lg bg-[var(--md-sys-color-surface-container)] px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] outline-none"
+                className="bg-transparent py-1 text-xs font-medium text-[var(--md-sys-color-on-surface)] outline-none"
               >
                 <option value="latest">{t.sortLatest}</option>
                 <option value="earliest">{t.sortEarliest}</option>
@@ -300,19 +330,22 @@ export function MusicPage({ locale }: MusicPageProps) {
               </select>
             </div>
 
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="text-xs font-medium text-[var(--md-sys-color-primary)] transition hover:opacity-70"
-            >
-              {t.clear}
-            </button>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="text-xs font-medium text-[var(--md-sys-color-primary)] transition hover:opacity-70"
+              >
+                {t.clear}
+              </button>
+            )}
           </div>
         </section>
 
-        <div className="mb-5 flex items-end justify-between gap-4">
+        {/* Collection heading */}
+        <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
+            <p className="text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
               MUSIC COLLECTION
             </p>
             <h2 className="mt-2 text-2xl font-bold">
@@ -323,92 +356,96 @@ export function MusicPage({ locale }: MusicPageProps) {
                   : "All Songs"}
             </h2>
           </div>
+
           <span className="text-sm tabular-nums text-[var(--md-sys-color-on-surface-variant)]">
             {filteredSongs.length} / {musicSongs.length}
           </span>
         </div>
 
+        {/* Song list */}
         {filteredSongs.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {filteredSongs.map((song, index) => (
+          <div className="grid gap-x-5 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+            {filteredSongs.map((song) => (
               <article
                 key={song.id}
-                className="group flex min-h-[25rem] flex-col overflow-hidden rounded-[1.75rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex min-h-[25rem] flex-col overflow-hidden rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] transition-colors duration-200 hover:border-[var(--md-sys-color-primary)]"
               >
-                <div
-                  className="relative flex min-h-40 items-center justify-center overflow-hidden p-6"
-                  style={{
-                    background:
-                      index % 3 === 0
-                        ? "linear-gradient(135deg, var(--gcgs-accent-pink), var(--gcgs-accent-purple))"
-                        : index % 3 === 1
-                          ? "linear-gradient(135deg, var(--gcgs-accent-blue), var(--gcgs-accent-purple))"
-                          : "linear-gradient(135deg, var(--gcgs-accent-yellow), var(--gcgs-accent-pink))",
-                  }}
-                >
-                  <div className="absolute inset-0 bg-black/10" />
-                  <div className="absolute -right-8 -top-16 h-48 w-48 rounded-full border border-white/25" />
-                  <div className="absolute -bottom-24 -left-8 h-56 w-56 rounded-full border border-white/20" />
-
-                  <div className="relative text-center text-white">
-                    <Music2 size={34} className="mx-auto mb-3 opacity-90" />
-                    <p className="text-xs font-semibold tracking-[0.2em] opacity-80">
+                {/* Song heading */}
+                <div className="relative flex min-h-36 flex-col justify-between bg-[var(--md-sys-color-surface-container-low)] p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
+                      <Music2 size={15} />
                       MUSIC ARCHIVE
-                    </p>
-                    <p className="mt-2 max-w-xs text-xl font-bold tracking-tight sm:text-2xl">
-                      {song.title}
-                    </p>
+                    </div>
+
+                    <span className="text-right text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                      {song.engines.join(" / ")}
+                    </span>
                   </div>
 
-                  <span className="absolute right-4 top-4 rounded-full border border-white/30 bg-black/10 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
-                    {song.engines.join(" / ")}
-                  </span>
+                  <h3 className="mt-7 text-2xl font-bold leading-tight tracking-tight">
+                    {song.title}
+                  </h3>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="mb-3 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-[var(--md-sys-color-secondary-container)] px-3 py-1 text-xs font-medium text-[var(--md-sys-color-on-secondary-container)]">
+                  {/* Tags */}
+                  <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                    <span className="font-semibold text-[var(--md-sys-color-primary)]">
                       {languageNames[locale][song.language]}
                     </span>
+
                     {song.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-[var(--md-sys-color-surface-container)] px-3 py-1 text-xs text-[var(--md-sys-color-on-surface-variant)]"
+                        className="text-[var(--md-sys-color-on-surface-variant)]"
                       >
+                        <span className="mr-2 text-[var(--md-sys-color-outline)]">
+                          ·
+                        </span>
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <h3 className="text-xl font-bold tracking-tight">
-                    {song.title}
-                  </h3>
-
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
+                  <p className="line-clamp-3 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
                     {song.description[locale]}
                   </p>
 
-                  <div className="mt-5 space-y-2 text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                  {/* Metadata */}
+                  <div className="mt-5 space-y-3 text-xs leading-5 text-[var(--md-sys-color-on-surface-variant)]">
                     <p>
                       <span className="font-semibold text-[var(--md-sys-color-on-surface)]">
-                        {t.creators}:
-                      </span>{" "}
+                        {t.creators}
+                      </span>
+                      <span className="mx-2 text-[var(--md-sys-color-outline)]">
+                        /
+                      </span>
                       {song.creators.join(", ")}
                     </p>
+
                     <p>
                       <span className="font-semibold text-[var(--md-sys-color-on-surface)]">
-                        {t.vocals}:
-                      </span>{" "}
+                        {t.vocals}
+                      </span>
+                      <span className="mx-2 text-[var(--md-sys-color-outline)]">
+                        /
+                      </span>
                       {song.vocals.join(", ")}
                     </p>
+
                     <p className="flex items-center gap-2">
-                      <CalendarDays size={14} />
+                      <CalendarDays
+                        size={14}
+                        className="shrink-0 text-[var(--md-sys-color-primary)]"
+                      />
                       {song.releaseDate}
                     </p>
                   </div>
 
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[var(--md-sys-color-outline-variant)] pt-5">
-                    <div className="flex flex-wrap gap-3">
+                  {/* Actions */}
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[var(--md-sys-color-outline-variant)] pt-4">
+                    <div className="flex flex-wrap gap-x-4 gap-y-2">
                       <a
                         href={song.official.url}
                         target="_blank"
@@ -418,6 +455,7 @@ export function MusicPage({ locale }: MusicPageProps) {
                         {t.official}
                         <ExternalLink size={12} />
                       </a>
+
                       {song.moegirl && (
                         <a
                           href={song.moegirl.url}
@@ -434,7 +472,7 @@ export function MusicPage({ locale }: MusicPageProps) {
                     <Link
                       href={`/${locale}/music/${song.id}`}
                       aria-label={`${t.explore}: ${song.title}`}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] transition group-hover:translate-x-1"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] transition-transform group-hover:translate-x-1"
                     >
                       <ArrowRight size={17} />
                     </Link>
@@ -444,7 +482,7 @@ export function MusicPage({ locale }: MusicPageProps) {
             ))}
           </div>
         ) : (
-          <div className="rounded-[1.75rem] border border-dashed border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-6 py-20 text-center">
+          <div className="border-y border-dashed border-[var(--md-sys-color-outline-variant)] px-6 py-20 text-center">
             <Music2
               size={36}
               className="mx-auto mb-4 text-[var(--md-sys-color-on-surface-variant)]"
@@ -463,7 +501,7 @@ export function MusicPage({ locale }: MusicPageProps) {
           </div>
         )}
 
-        <p className="mt-10 text-center text-xs leading-6 text-[var(--md-sys-color-on-surface-variant)]">
+        <p className="mt-12 border-t border-[var(--md-sys-color-outline-variant)] pt-6 text-center text-xs leading-6 text-[var(--md-sys-color-on-surface-variant)]">
           {t.sourceNote}
         </p>
       </div>

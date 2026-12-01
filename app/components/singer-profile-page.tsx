@@ -144,76 +144,80 @@ export function SingerProfilePage({ locale, singer }: Props) {
 
   return (
     <main className="min-h-screen bg-[var(--md-sys-color-background)] text-[var(--md-sys-color-on-background)]">
-      <div className="mx-auto max-w-6xl px-5 pb-24 pt-8 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 pb-24 pt-6 lg:px-8">
+        {/* 返回入口 */}
         <Link
           href={`/${locale}/encyclopedia`}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[var(--md-sys-color-on-surface-variant)] transition-colors hover:bg-[var(--md-sys-color-surface-container)]"
+          className="group inline-flex min-h-10 items-center gap-2 rounded-full px-3 pr-4 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition-colors hover:bg-[var(--md-sys-color-secondary-container)] hover:text-[var(--md-sys-color-on-secondary-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
         >
-          <ArrowLeft size={16} aria-hidden="true" />
+          <ArrowLeft
+            size={18}
+            aria-hidden="true"
+            className="transition-transform group-hover:-translate-x-0.5"
+          />
           {t.back}
         </Link>
 
-        <header
-          className="relative mt-10 overflow-hidden rounded-[2.5rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-7 py-12 sm:px-12 sm:py-16"
-          style={{
-            backgroundImage: `radial-gradient(circle at 85% 20%, ${theme.seed}30, transparent 42%)`,
-          }}
-        >
-          {/* 右侧官方立绘 */}
+        {/* 开放式角色 Hero */}
+        <header className="relative mt-10 grid min-h-[400px] items-center border-b border-[var(--md-sys-color-outline-variant)] py-10 sm:mt-14 sm:min-h-[470px] sm:grid-cols-[1.15fr_0.85fr] sm:py-12">
+          {/* 右侧角色立绘 */}
           <SingerArtwork
             singerId={singer.id}
             alt={singer.names[locale]}
             priority
-            className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden h-full w-[42%] opacity-95 sm:block"
+            className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden h-full w-[44%] sm:block"
             sizes="(max-width: 1024px) 42vw, 520px"
           />
 
-          {/* 左侧文字内容 */}
-          <div className="relative z-10 max-w-3xl sm:max-w-[62%]">
-            <p className="text-xs font-bold tracking-[0.2em] text-[var(--md-sys-color-primary)]">
+          {/* 左侧文字 */}
+          <div className="relative z-10 max-w-3xl">
+            <div className="flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: theme.seed }}
+              />
               {t.database}
-            </p>
-
-            <div className="relative inline-block">
-              <p className="mt-8 text-xs font-bold tracking-[0.22em] text-[var(--md-sys-color-on-surface-variant)]">
-                {singer.romanizedName}
-              </p>
-
-              <h1 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl">
-                {singer.names[locale]}
-              </h1>
             </div>
 
-            <p className="mt-5 text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
+            <p className="mt-10 text-xs font-semibold tracking-[0.2em] text-[var(--md-sys-color-on-surface-variant)]">
+              {singer.romanizedName}
+            </p>
+
+            <h1 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+              {singer.names[locale]}
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
               {singer.introduction[locale]}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-[var(--md-sys-color-secondary-container)] px-4 py-2 text-sm font-semibold text-[var(--md-sys-color-on-secondary-container)]">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+              <span className="flex items-center gap-2 font-semibold">
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: theme.seed }}
+                />
                 {singer.category[locale]}
               </span>
 
-              <span className="rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm font-medium">
+              <span className="flex items-center gap-2 text-[var(--md-sys-color-on-surface-variant)]">
+                <CalendarDays size={16} aria-hidden="true" />
                 {singer.releaseDate[locale]}
               </span>
             </div>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-20 -right-12 h-64 w-64 rounded-full opacity-30 blur-3xl"
-            style={{ backgroundColor: theme.seed }}
-          />
-
           {singer.portrait && (
-            <p className="absolute bottom-3 right-6 z-10 text-[10px] tracking-wider text-[var(--md-sys-color-on-surface-variant)] opacity-70">
+            <p className="absolute bottom-3 right-0 z-10 hidden text-[10px] tracking-wider text-[var(--md-sys-color-on-surface-variant)] opacity-70 sm:block">
               {singer.portrait.credit} © Crypton Future Media, INC.
             </p>
           )}
         </header>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
-          <section className="rounded-[2rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-6 sm:p-7">
+        {/* 角色背景与基础资料 */}
+        <div className="mt-12 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          {/* 角色背景 */}
+          <section>
             <p className="text-xs font-bold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
               {t.profile}
             </p>
@@ -222,126 +226,134 @@ export function SingerProfilePage({ locale, singer }: Props) {
               {t.background}
             </h2>
 
-            <p className="mt-5 text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)] sm:text-base">
+            <p className="mt-6 text-sm leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-base">
               {singer.biography[locale]}
             </p>
 
-            <p className="mt-5 rounded-2xl bg-[var(--md-sys-color-surface-container)] p-4 text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
-              {singer.softwareNote[locale]}
-            </p>
+            <div className="mt-8 border-l-2 pl-5" style={{ borderColor: theme.seed }}>
+              <p className="text-xs font-bold tracking-wide text-[var(--md-sys-color-on-surface-variant)]">
+                {t.software}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
+                {singer.softwareNote[locale]}
+              </p>
+            </div>
           </section>
 
-          <section className="rounded-[2rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-5 sm:p-7">
-            <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_180px] lg:grid-cols-[minmax(0,1fr)_190px]">
-              <div className="min-w-0">
-                <p className="text-xs font-bold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
-                  {t.profile}
-                </p>
+          {/* 基础资料 */}
+          <section>
+            <p className="text-xs font-bold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
+              {t.profile}
+            </p>
 
-                <h2 className="mt-2 text-xl font-bold">
-                  {t.voice}
-                </h2>
+            <h2 className="mt-3 text-2xl font-bold">
+              {t.voice}
+            </h2>
 
-                {facts.length > 0 && (
-                  <div className="mt-4 grid grid-cols-3 gap-2">
-                    {facts.map((fact) => {
-                      if (!fact) return null;
+            {/* 年龄、身高、体重 */}
+            {facts.length > 0 && (
+              <div className="mt-7 grid grid-cols-3 divide-x divide-[var(--md-sys-color-outline-variant)] border-y border-[var(--md-sys-color-outline-variant)] py-5">
+                {facts.map((fact) => {
+                  if (!fact) return null;
 
-                      const Icon = fact.icon;
+                  const Icon = fact.icon;
 
-                      return (
-                        <div
-                          key={fact.label}
-                          className="min-w-0 rounded-xl bg-[var(--md-sys-color-surface-container)] p-3"
-                        >
-                          <Icon
-                            size={16}
-                            className="text-[var(--md-sys-color-primary)]"
-                            aria-hidden="true"
-                          />
-
-                          <p className="mt-2 text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                            {fact.label}
-                          </p>
-
-                          <p className="mt-1 break-words text-base font-bold">
-                            {fact.value}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                <div className="mt-4 border-t border-[var(--md-sys-color-outline-variant)] pt-4">
-                  <p className="text-lg font-bold">
-                    {singer.voiceSource}
-                  </p>
-
-                  <p className="mt-1 text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                    {singer.voiceSourceRomanized}
-                  </p>
-
-                  <p className="mt-2 text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                    {t.voiceType} · {singer.voiceSourceType[locale]}
-                  </p>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--md-sys-color-outline-variant)] pt-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <CalendarDays
-                        size={16}
+                  return (
+                    <div key={fact.label} className="min-w-0 px-3 first:pl-0 last:pr-0 sm:px-5">
+                      <Icon
+                        size={18}
                         className="text-[var(--md-sys-color-primary)]"
                         aria-hidden="true"
                       />
-                      <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                        {t.release}
+
+                      <p className="mt-3 text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                        {fact.label}
+                      </p>
+
+                      <p className="mt-1 break-words text-base font-bold sm:text-lg">
+                        {fact.value}
                       </p>
                     </div>
+                  );
+                })}
+              </div>
+            )}
 
-                    <p className="mt-2 text-sm font-bold">
-                      {singer.releaseDate[locale]}
-                    </p>
-                  </div>
+            {/* 音源提供者 */}
+            <div className="mt-7">
+              <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                {t.voice}
+              </p>
 
-                  <div>
-                    <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                      {t.color}
-                    </p>
+              <p className="mt-2 text-xl font-bold">
+                {singer.voiceSource}
+              </p>
 
-                    <div className="mt-2 flex items-center gap-2">
-                      <span
-                        className="h-8 w-8 shrink-0 rounded-xl border border-black/10 shadow-sm"
-                        style={{ backgroundColor: theme.seed }}
-                      />
-                      <p className="text-sm font-bold">
-                        {theme.seed.toUpperCase()}
-                      </p>
-                    </div>
-                  </div>
+              <p className="mt-1 text-sm text-[var(--md-sys-color-on-surface-variant)]">
+                {singer.voiceSourceRomanized}
+              </p>
+
+              <p className="mt-2 text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                {t.voiceType} · {singer.voiceSourceType[locale]}
+              </p>
+            </div>
+
+            {/* 发布日期与代表色 */}
+            <div className="mt-7 grid grid-cols-2 gap-6 border-t border-[var(--md-sys-color-outline-variant)] pt-6">
+              <div>
+                <div className="flex items-center gap-2">
+                  <CalendarDays
+                    size={16}
+                    className="text-[var(--md-sys-color-primary)]"
+                    aria-hidden="true"
+                  />
+                  <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                    {t.release}
+                  </p>
                 </div>
 
-                <p className="mt-2 text-xs leading-5 text-[var(--md-sys-color-on-surface-variant)]">
-                  {theme.descriptions[locale]}
+                <p className="mt-3 text-sm font-bold">
+                  {singer.releaseDate[locale]}
                 </p>
               </div>
 
-              <div className="relative mx-auto h-72 w-full max-w-[190px] md:h-80">
-                <SingerArtwork
-                  singerId={singer.id}
-                  alt={singer.names[locale]}
-                  className="relative h-full w-full"
-                  sizes="(max-width: 768px) 190px, 190px"
-                />
+              <div>
+                <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                  {t.color}
+                </p>
+
+                <div className="mt-3 flex items-center gap-3">
+                  <span
+                    className="h-7 w-7 shrink-0 rounded-full border border-black/10"
+                    style={{ backgroundColor: theme.seed }}
+                  />
+                  <p className="text-sm font-bold">
+                    {theme.seed.toUpperCase()}
+                  </p>
+                </div>
               </div>
+            </div>
+
+            <p className="mt-4 text-xs leading-6 text-[var(--md-sys-color-on-surface-variant)]">
+              {theme.descriptions[locale]}
+            </p>
+
+            {/* 移动端角色立绘 */}
+            <div className="relative mx-auto mt-8 h-72 w-full max-w-[220px] sm:hidden">
+              <SingerArtwork
+                singerId={singer.id}
+                alt={singer.names[locale]}
+                className="relative h-full w-full"
+                sizes="220px"
+              />
             </div>
           </section>
         </div>
 
+        {/* 关联角色 */}
         {relatedSinger && (
-          <section className="mt-8">
-            <div className="mb-5 flex items-center gap-3">
+          <section className="mt-16 border-t border-[var(--md-sys-color-outline-variant)] pt-8">
+            <div className="mb-6 flex items-center gap-3">
               <Users
                 size={20}
                 className="text-[var(--md-sys-color-primary)]"
@@ -355,22 +367,22 @@ export function SingerProfilePage({ locale, singer }: Props) {
 
             <Link
               href={`/${locale}/encyclopedia/${relatedSinger.id}`}
-              className="group flex flex-col gap-5 rounded-[2rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-6 transition-all hover:-translate-y-1 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-8"
+              className="group flex flex-col gap-5 border-b border-[var(--md-sys-color-outline-variant)] pb-6 transition-colors hover:border-[var(--md-sys-color-primary)] sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-center gap-5">
                 <SingerArtwork
                   singerId={relatedSinger.id}
                   alt={relatedSinger.names[locale]}
-                  className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl"
+                  className="h-24 w-20 shrink-0"
                   sizes="80px"
                 />
 
                 <div>
-                  <p className="text-xs font-semibold tracking-wider text-[var(--md-sys-color-on-surface-variant)]">
+                  <p className="text-xs font-semibold tracking-wide text-[var(--md-sys-color-on-surface-variant)]">
                     {t.relatedDescription}
                   </p>
 
-                  <h3 className="mt-1 text-2xl font-bold">
+                  <h3 className="mt-2 text-2xl font-bold">
                     {relatedSinger.names[locale]}
                   </h3>
 
@@ -380,28 +392,29 @@ export function SingerProfilePage({ locale, singer }: Props) {
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-2 self-start rounded-full bg-[var(--md-sys-color-secondary-container)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-secondary-container)] transition-all group-hover:gap-3 sm:self-center">
+              <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-[var(--md-sys-color-primary)] transition-[gap] group-hover:gap-3 sm:self-center">
                 {t.viewProfile}
-                <ArrowRight size={16} aria-hidden="true" />
+                <ArrowRight size={18} aria-hidden="true" />
               </span>
             </Link>
           </section>
         )}
 
-        <section className="mt-12">
-          <div className="mb-5">
+        {/* 上一位 / 下一位 */}
+        <section className="mt-14">
+          <div className="mb-6">
             <p className="text-xs font-bold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
               {t.navigation}
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             {previousSinger ? (
               <Link
                 href={`/${locale}/encyclopedia/${previousSinger.id}`}
-                className="group flex min-h-28 items-center gap-4 rounded-[2rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-6 transition-all hover:-translate-y-1 hover:shadow-lg"
+                className="group flex min-h-24 items-center gap-4 border-t border-[var(--md-sys-color-outline-variant)] py-5 transition-colors hover:border-[var(--md-sys-color-primary)]"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
                   <ArrowLeft size={20} aria-hidden="true" />
                 </span>
 
@@ -416,7 +429,7 @@ export function SingerProfilePage({ locale, singer }: Props) {
                 </div>
               </Link>
             ) : (
-              <div className="flex min-h-28 items-center rounded-[2rem] border border-dashed border-[var(--md-sys-color-outline-variant)] px-6 py-5 text-sm text-[var(--md-sys-color-on-surface-variant)]">
+              <div className="flex min-h-24 items-center border-t border-dashed border-[var(--md-sys-color-outline-variant)] py-5 text-sm text-[var(--md-sys-color-on-surface-variant)]">
                 {t.first}
               </div>
             )}
@@ -424,7 +437,7 @@ export function SingerProfilePage({ locale, singer }: Props) {
             {nextSinger ? (
               <Link
                 href={`/${locale}/encyclopedia/${nextSinger.id}`}
-                className="group flex min-h-28 items-center justify-end gap-4 rounded-[2rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-6 text-right transition-all hover:-translate-y-1 hover:shadow-lg"
+                className="group flex min-h-24 items-center justify-end gap-4 border-t border-[var(--md-sys-color-outline-variant)] py-5 text-right transition-colors hover:border-[var(--md-sys-color-primary)]"
               >
                 <div className="min-w-0">
                   <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
@@ -436,12 +449,12 @@ export function SingerProfilePage({ locale, singer }: Props) {
                   </p>
                 </div>
 
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
                   <ArrowRight size={20} aria-hidden="true" />
                 </span>
               </Link>
             ) : (
-              <div className="flex min-h-28 items-center justify-end rounded-[2rem] border border-dashed border-[var(--md-sys-color-outline-variant)] px-6 py-5 text-right text-sm text-[var(--md-sys-color-on-surface-variant)]">
+              <div className="flex min-h-24 items-center justify-end border-t border-dashed border-[var(--md-sys-color-outline-variant)] py-5 text-right text-sm text-[var(--md-sys-color-on-surface-variant)]">
                 {t.last}
               </div>
             )}

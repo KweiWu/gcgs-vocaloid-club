@@ -1,0 +1,277 @@
+
+import Link from "next/link";
+import { notFound } from "next/navigation";
+export const instant = false;
+import {
+  getPublishedArticleById,
+  type NotionBlock,
+} from "@/app/lib/notion";
+
+const supportedLocales = ["zh-CN", "en", "ja"] as const;
+
+type Locale = (typeof supportedLocales)[number];
+
+type ArticleRouteProps = {
+  params: Promise<{
+    locale: string;
+    id: string;
+  }>;
+};
+
+const copy = {
+  "zh-CN": {
+    back: "返回社团文章",
+    author: "作者",
+    published: "发布日期",
+    notFound: "文章不存在或尚未发布。",
+  },
+  en: {
+    back: "Back to club articles",
+    author: "Author",
+    published: "Published",
+    notFound: "This article does not exist or has not been published.",
+  },
+  ja: {
+    back: "クラブの記事一覧に戻る",
+    author: "作者",
+    published: "公開日",
+    notFound: "記事が存在しないか、まだ公開されていません。",
+  },
+} as const;
+
+function getRichText(block: NotionBlock): any[] {
+  const content = block[block.type];
+
+  if (!content) return [];
+
+  return content.rich_text ?? content.title ?? [];
+}
+
+function RichText({ items }: { items: any[] }) {
+  return (
+    <>
+      {items.map((item, index) => {
+        let content: React.ReactNode = item.plain_text ?? "";
+
+        if (item.annotations?.code) {
+          content = (
+            <code className="rounded bg-surface-container px-1.5 py-0.5 font-mono text-sm">
+              {content}
+            </code>
+          );
+        }
+
+        if (item.annotations?.bold) {
+          content = <strong>{content}</strong>;
+        }
+
+        if (item.annotations?.italic) {
+          content = <em>{content}</em>;
+        }
+
+        if (item.annotations?.strikethrough) {
+          content = <s>{content}</s>;
+        }
+
+        if (item.annotations?.underline) {
+          content = <u>{content}</u>;
+        }
+
+        if (item.href) {
+          content = (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary underline underline-offset-4"
+            >
+              {content}
+            </a>
+          );
+        }
+
+        return <span key={index}>{content}</span>;
+      })}
+    </>
+  );
+}
+
+function ArticleBlock({ block }: { block: NotionBlock }) {
+  const items = getRichText(block);
+
+  switch (block.type) {
+    case "paragraph":
+      return (
+        <p className="my-5 text-base leading-8 text-on-surface">
+          <RichText items={items} />
+        </p>
+      );
+
+    case "heading_1":
+      return (
+        <h2 className="mb-5 mt-12 text-3xl font-semibold tracking-tight">
+          <RichText items={items} />
+        </h2>
+      );
+
+    case "heading_2":
+      return (
+        <h3 className="mb-4 mt-10 text-2xl font-semibold tracking-tight">
+          <RichText items={items} />
+        </h3>
+      );
+
+    case "heading_3":
+      return (
+        <h4 className="mb-3 mt-8 text-xl font-semibold">
+          <RichText items={items} />
+        </h4>
+      );
+
+    case "bulleted_list_item":
+      return (
+        <li className="ml-6 list-disc py-1.5 text-base leading-8">
+          <RichText items={items} />
+        </li>
+      );
+
+    case "numbered_list_item":
+      return (
+        <li className="ml-6 list-decimal py-1.5 text-base leading-8">
+          <RichText items={items} />
+        </li>
+      );
+
+    case "quote":
+      return (
+        <blockquote className="my-6 border-l-2 border-primary pl-5 text-lg leading-8 text-on-surface-variant">
+          <RichText items={items} />
+        </blockquote>
+      );
+
+    case "callout":
+      return (
+        <aside className="my-6 border-l-2 border-outline-variant pl-5 text-sm leading-7 text-on-surface-variant">
+          <RichText items={items} />
+        </aside>
+      );
+
+    case "code":
+      return (
+        <pre className="my-6 overflow-x-auto rounded-xl bg-surface-container p-5 text-sm leading-7">
+          <code>
+            <RichText items={items} />
+          </code>
+        </pre>
+      );
+
+    case "divider":
+      return <hr className="my-8 border-outline-variant" />;
+
+    default:
+      return null;
+  }
+}
+
+function formatDate(date: string, locale: Locale): string {
+  if (!date) return "";
+
+  const parsed = new Date(`${date}T00:00:00`);
+
+  if (Number.isNaN(parsed.getTime())) return date;
+
+  return new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(parsed);
+}
+
+export default async function ArticleDetailPage({
+  params,
+}: ArticleRouteProps) {
+  const { locale, id } = await params;
+
+  if (!supportedLocales.includes(locale as Locale)) {
+    notFound();
+  }
+
+  const currentLocale = locale as Locale;
+  const t = copy[currentLocale];
+
+  let result: Awaited<ReturnType<typeof getPublishedArticleById>>;
+
+  try {
+    result = await getPublishedArticleById(id);
+  } catch (error) {
+    console.error("Failed to load Notion article:", error);
+    notFound();
+  }
+
+  if (!result) {
+    notFound();
+  }
+
+  const { article, blocks } = result;
+
+  return (
+    <main className="min-h-screen bg-surface text-on-surface">
+      <article className="mx-auto w-full max-w-4xl px-5 pb-24 pt-12 sm:px-8 lg:px-12">
+        <Link
+          href={`/${currentLocale}/club`}
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+        >
+          <span aria-hidden="true">←</span>
+          {t.back}
+        </Link>
+
+        <header className="mb-12 mt-14 border-b border-outline-variant pb-10">
+          {article.category && (
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              {article.category}
+            </p>
+          )}
+
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            {article.title}
+          </h1>
+
+          {article.excerpt && (
+            <p className="mt-6 text-lg leading-8 text-on-surface-variant">
+              {article.excerpt}
+            </p>
+          )}
+
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-on-surface-variant">
+            {article.author && (
+              <span>
+                {t.author}: {article.author}
+              </span>
+            )}
+
+            {article.publishDate && (
+              <span>
+                {t.published}: {formatDate(article.publishDate, currentLocale)}
+              </span>
+            )}
+          </div>
+        </header>
+
+        <div className="article-content">
+          {blocks.map((block) => (
+            <ArticleBlock key={block.id} block={block} />
+          ))}
+        </div>
+
+        <footer className="mt-16 border-t border-outline-variant pt-8">
+          <Link
+            href={`/${currentLocale}/club`}
+            className="text-sm font-medium text-primary hover:underline"
+          >
+            ← {t.back}
+          </Link>
+        </footer>
+      </article>
+    </main>
+  );
+}

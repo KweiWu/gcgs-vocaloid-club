@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -30,8 +31,9 @@ const copy = {
     official: "原作者投稿",
     bilibili: "Bilibili 投稿",
     reference: "萌娘百科资料",
-    about: "作品简介",
-    sourceNote: "本页面仅整理作品相关公开信息。歌曲及其音视频内容的版权归原作者及相应权利人所有。",
+    about: "作品资料",
+    sourceNote:
+      "本页面仅整理作品相关公开信息。歌曲及其音视频内容的版权归原作者及相应权利人所有。",
     notAvailable: "暂无资料",
   },
   en: {
@@ -47,8 +49,9 @@ const copy = {
     official: "Original Upload",
     bilibili: "Bilibili Upload",
     reference: "Moegirl Reference",
-    about: "About This Song",
-    sourceNote: "This page organizes publicly available information. Copyright of the song and its audiovisual content belongs to the original creators and respective rights holders.",
+    about: "Song Information",
+    sourceNote:
+      "This page organizes publicly available information. Copyright of the song and its audiovisual content belongs to the original creators and respective rights holders.",
     notAvailable: "Not available",
   },
   ja: {
@@ -64,8 +67,9 @@ const copy = {
     official: "原作者の投稿",
     bilibili: "Bilibili 投稿",
     reference: "萌娘百科の資料",
-    about: "楽曲について",
-    sourceNote: "このページは公開情報を整理したものです。楽曲および映像・音声コンテンツの著作権は原作者および各権利者に帰属します。",
+    about: "楽曲情報",
+    sourceNote:
+      "このページは公開情報を整理したものです。楽曲および映像・音声コンテンツの著作権は原作者および各権利者に帰属します。",
     notAvailable: "情報なし",
   },
 } satisfies Record<Locale, Record<string, string>>;
@@ -130,107 +134,128 @@ export function MusicDetailPage({
       <div className="mx-auto max-w-5xl px-5 pb-24 pt-8 sm:px-8">
         <Link
           href={`/${locale}/music`}
-          className="mb-10 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)] transition hover:bg-[var(--md-sys-color-surface-container)]"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)] transition hover:bg-[var(--md-sys-color-surface-container)]"
         >
           <ArrowLeft size={16} />
           {t.back}
         </Link>
 
-        <section className="relative overflow-hidden rounded-[2rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-7 sm:p-12">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[var(--gcgs-accent-pink)] opacity-10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[var(--gcgs-accent-blue)] opacity-10 blur-3xl" />
+        {/* Song heading */}
+        <section className="border-b border-[var(--md-sys-color-outline-variant)] pb-10 sm:pb-12">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
+            <Music2 size={15} />
+            {t.eyebrow}
+          </div>
 
-          <div className="relative">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-1.5 text-xs font-semibold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
-              <Music2 size={14} />
-              {t.eyebrow}
-            </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            {song.engines.map((engine, index) => (
+              <span
+                key={engine}
+                className="inline-flex items-center gap-3 font-medium text-[var(--md-sys-color-primary)]"
+              >
+                {index > 0 && (
+                  <span className="text-[var(--md-sys-color-outline)]">
+                    /
+                  </span>
+                )}
+                {engine}
+              </span>
+            ))}
+          </div>
 
-            <div className="mb-5 flex flex-wrap gap-2">
-              {song.engines.map((engine) => (
-                <span
-                  key={engine}
-                  className="rounded-full bg-[var(--md-sys-color-secondary-container)] px-3 py-1.5 text-xs font-semibold text-[var(--md-sys-color-on-secondary-container)]"
-                >
-                  {engine}
-                </span>
-              ))}
-            </div>
+          <h1 className="mt-5 max-w-4xl break-words text-4xl font-bold tracking-tight sm:text-6xl">
+            {song.title}
+          </h1>
 
-            <h1 className="max-w-4xl break-words text-4xl font-bold tracking-tight sm:text-6xl">
-              {song.title}
-            </h1>
+          {song.aliases.length > 0 && (
+            <p className="mt-4 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
+              <span className="mr-2 font-medium text-[var(--md-sys-color-on-surface)]">
+                {t.aliases}
+              </span>
+              {song.aliases.join(" / ")}
+            </p>
+          )}
 
-            {song.aliases.length > 0 && (
-              <p className="mt-4 text-sm text-[var(--md-sys-color-on-surface-variant)]">
-                {t.aliases}: {song.aliases.join(" / ")}
-              </p>
+          <p className="mt-7 max-w-3xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
+            {song.description[locale]}
+          </p>
+
+          {/* External links */}
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            {song.official.url !== song.bilibili?.url && (
+              <a
+                href={song.official.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition hover:opacity-85"
+              >
+                {t.official}
+                <ExternalLink size={15} />
+              </a>
             )}
 
-            <p className="mt-7 max-w-3xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
-              {song.description[locale]}
-            </p>
+            {song.bilibili && (
+              <a
+                href={song.bilibili.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
+              >
+                {t.bilibili}
+                <ExternalLink size={14} />
+              </a>
+            )}
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              {song.official.url !== song.bilibili?.url && (
-                <a
-                  href={song.official.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition hover:opacity-85"
-                >
-                  {t.official}
-                  <ExternalLink size={15} />
-                </a>
-              )}
-
-              {song.bilibili && (
-                <a
-                  href={song.bilibili.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-5 py-3 text-sm font-semibold transition hover:bg-[var(--md-sys-color-surface-container)]"
-                >
-                  {t.bilibili}
-                  <ExternalLink size={15} />
-                </a>
-              )}
-
-              {song.moegirl && (
-                <a
-                  href={song.moegirl.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-5 py-3 text-sm font-semibold transition hover:bg-[var(--md-sys-color-surface-container)]"
-                >
-                  {t.reference}
-                  <ExternalLink size={15} />
-                </a>
-              )}
-            </div>
+            {song.moegirl && (
+              <a
+                href={song.moegirl.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
+              >
+                {t.reference}
+                <ExternalLink size={14} />
+              </a>
+            )}
           </div>
         </section>
 
-        <section className="mt-8">
-          <h2 className="mb-4 text-2xl font-bold">{t.about}</h2>
+        {/* Song information */}
+        <section className="mt-12">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold">{t.about}</h2>
+            <span className="text-xs font-semibold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
+              INFORMATION
+            </span>
+          </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            {facts.map((fact) => {
+          <div className="grid border-y border-[var(--md-sys-color-outline-variant)] sm:grid-cols-2">
+            {facts.map((fact, index) => {
               const Icon = fact.icon;
 
               return (
                 <div
                   key={fact.label}
-                  className="flex min-h-24 items-center gap-4 rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] p-5"
+                  className={`flex min-h-24 items-start gap-4 py-5 ${
+                    index % 2 === 0
+                      ? "sm:pr-8"
+                      : "border-t border-[var(--md-sys-color-outline-variant)] sm:border-l sm:border-t-0 sm:pl-8"
+                  } ${
+                    index >= 2
+                      ? "border-t border-[var(--md-sys-color-outline-variant)]"
+                      : ""
+                  }`}
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
-                    <Icon size={20} />
-                  </div>
+                  <Icon
+                    size={19}
+                    className="mt-1 shrink-0 text-[var(--md-sys-color-primary)]"
+                  />
+
                   <div className="min-w-0">
                     <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
                       {fact.label}
                     </p>
-                    <p className="mt-1 break-words text-sm font-semibold">
+                    <p className="mt-2 break-words text-sm font-semibold leading-6">
                       {fact.value || t.notAvailable}
                     </p>
                   </div>
@@ -240,15 +265,18 @@ export function MusicDetailPage({
           </div>
         </section>
 
+        {/* Tags */}
         {song.tags.length > 0 && (
-          <section className="mt-8 rounded-[1.75rem] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] p-6">
-            <h2 className="mb-4 text-lg font-bold">{t.tags}</h2>
-            <div className="flex flex-wrap gap-2">
+          <section className="mt-12">
+            <h2 className="mb-5 text-lg font-bold">{t.tags}</h2>
+
+            <div className="flex flex-wrap gap-x-5 gap-y-3">
               {song.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-[var(--md-sys-color-surface-container)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)]"
+                  className="inline-flex items-center gap-2 text-sm text-[var(--md-sys-color-on-surface-variant)]"
                 >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--md-sys-color-primary)]" />
                   {tag}
                 </span>
               ))}
@@ -256,7 +284,7 @@ export function MusicDetailPage({
           </section>
         )}
 
-        <p className="mt-10 text-center text-xs leading-6 text-[var(--md-sys-color-on-surface-variant)]">
+        <p className="mt-14 border-t border-[var(--md-sys-color-outline-variant)] pt-6 text-center text-xs leading-6 text-[var(--md-sys-color-on-surface-variant)]">
           {t.sourceNote}
         </p>
       </div>

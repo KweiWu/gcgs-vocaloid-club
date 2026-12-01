@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -16,7 +17,11 @@ import {
 } from "lucide-react";
 
 import type { Locale } from "../../lib/i18n";
-import type { CourseLesson, CourseStage, LessonNavigation } from "../../lib/music-theory/types";
+import type {
+  CourseLesson,
+  CourseStage,
+  LessonNavigation,
+} from "../../lib/music-theory/types";
 import type { LessonContent } from "../../lib/music-theory/lesson-content";
 
 import {
@@ -133,7 +138,6 @@ const copy = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
-
 function lessonUrl(
   locale: Locale,
   stageId: string,
@@ -153,7 +157,9 @@ export function LessonPage({
 
   const [isCompleted, setIsCompleted] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const [selectedAnswers, setSelectedAnswers] = useState<
+    Record<number, number>
+  >({});
   const [progressLoaded, setProgressLoaded] = useState(false);
 
   useEffect(() => {
@@ -183,14 +189,17 @@ export function LessonPage({
   const quizFinished = answeredCount === content.quiz.length;
   const stageLessons = stage.lessons;
 
-
   function handleCompletionToggle() {
     if (isCompleted) {
       markLessonIncomplete(lesson.id);
       setIsCompleted(false);
+      setCompletedCount((count) => Math.max(0, count - 1));
     } else {
       markLessonCompleted(lesson.id);
       setIsCompleted(true);
+      setCompletedCount((count) =>
+        Math.min(stageLessons.length, count + 1),
+      );
     }
   }
 
@@ -210,182 +219,129 @@ export function LessonPage({
       ? Math.round((completedCount / stageLessons.length) * 100)
       : 0;
 
+  const lessonIndex = stageLessons.findIndex(
+    (item) => item.id === lesson.id,
+  );
+
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+    <main className="mx-auto min-h-screen w-full max-w-5xl px-5 pb-20 pt-8 text-[var(--md-sys-color-on-background)] sm:px-8">
+      {/* Back navigation */}
       <Link
         href={`/${locale}/music-theory/${stage.id}`}
-        className="mb-8 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--md-sys-color-surface-container)]"
-        style={{ color: "var(--md-sys-color-primary)" }}
+        className="mb-12 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition-colors hover:text-[var(--md-sys-color-primary)]"
       >
         <ArrowLeft size={17} />
         {labels.back}
       </Link>
 
-      <header
-        className="mb-8 overflow-hidden rounded-[2rem] border p-6 sm:p-9"
-        style={{
-          background: "var(--md-sys-color-surface-container-low)",
-          borderColor: "var(--md-sys-color-outline-variant)",
-        }}
-      >
-        <div className="mb-5 flex flex-wrap items-center gap-2 text-sm">
-          <span
-            className="rounded-full px-3 py-1.5 font-semibold"
-            style={{
-              background: "var(--md-sys-color-primary-container)",
-              color: "var(--md-sys-color-on-primary-container)",
-            }}
-          >
-            {labels.stage} {stage.order}
+      {/* Lesson header */}
+      <header className="border-b border-[var(--md-sys-color-outline-variant)] pb-9 sm:pb-11">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+          <span className="font-semibold text-[var(--md-sys-color-primary)]">
+            {labels.stage} {String(stage.order).padStart(2, "0")}
           </span>
-
-          <span style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+          <span className="text-[var(--md-sys-color-outline)]">/</span>
+          <span className="text-[var(--md-sys-color-on-surface-variant)]">
             {stage.title[locale]}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-start justify-between gap-5">
+        <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
-            <p
-              className="mb-3 text-sm font-semibold tracking-wide"
-              style={{ color: "var(--md-sys-color-primary)" }}
-            >
-              {labels.lesson} {stageLessons.findIndex((item) => item.id === lesson.id) + 1}
+            <p className="mb-3 text-sm font-semibold tracking-wide text-[var(--md-sys-color-primary)]">
+              {labels.lesson} {lessonIndex + 1}
             </p>
 
-            <h1
-              className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ color: "var(--md-sys-color-on-surface)" }}
-            >
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               {lesson.title[locale]}
             </h1>
 
-            <p
-              className="text-base leading-8"
-              style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-            >
+            <p className="mt-5 text-sm leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-base">
               {lesson.description[locale]}
             </p>
           </div>
 
-          <div
-            className="flex items-center gap-2 rounded-2xl px-4 py-3 text-sm"
-            style={{
-              background: "var(--md-sys-color-surface-container-high)",
-              color: "var(--md-sys-color-on-surface-variant)",
-            }}
-          >
+          <div className="flex shrink-0 items-center gap-2 text-sm text-[var(--md-sys-color-on-surface-variant)]">
             <Clock3 size={17} />
             {lesson.estimatedMinutes} {labels.minutes}
           </div>
         </div>
 
-        <div className="mt-8">
-          <div className="mb-2 flex justify-between text-xs font-medium">
-            <span style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+        {/* Stage progress */}
+        <div className="mt-9 max-w-xl">
+          <div className="mb-2 flex items-center justify-between gap-4 text-xs font-medium">
+            <span className="text-[var(--md-sys-color-on-surface-variant)]">
               {labels.progress}
             </span>
-            <span
-              style={{ color: "var(--md-sys-color-primary)" }}
-              className="tabular-nums"
-            >
+            <span className="tabular-nums text-[var(--md-sys-color-primary)]">
               {stagePercentage}%
             </span>
           </div>
 
           <div
-            className="h-2 overflow-hidden rounded-full"
-            style={{ background: "var(--md-sys-color-surface-container-highest)" }}
+            className="h-2 overflow-hidden rounded-full bg-[var(--md-sys-color-surface-container-highest)]"
+            role="progressbar"
+            aria-label={labels.progress}
+            aria-valuenow={stagePercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
           >
             <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{
-                width: `${stagePercentage}%`,
-                background: "var(--md-sys-color-primary)",
-              }}
+              className="h-full rounded-full bg-[var(--md-sys-color-primary)] transition-all duration-500"
+              style={{ width: `${stagePercentage}%` }}
             />
           </div>
         </div>
       </header>
 
-      <section
-        className="mb-8 rounded-3xl border p-6 sm:p-8"
-        style={{
-          background: "var(--md-sys-color-surface-container)",
-          borderColor: "var(--md-sys-color-outline-variant)",
-        }}
-      >
-        <div className="mb-4 flex items-center gap-3">
-          <div
-            className="rounded-xl p-2.5"
-            style={{
-              background: "var(--md-sys-color-primary-container)",
-              color: "var(--md-sys-color-on-primary-container)",
-            }}
-          >
-            <ListChecks size={21} />
-          </div>
-          <h2
-            className="text-xl font-bold"
-            style={{ color: "var(--md-sys-color-on-surface)" }}
-          >
-            {labels.objectives}
-          </h2>
+      {/* Learning objectives */}
+      <section className="mt-11">
+        <div className="mb-5 flex items-center gap-3">
+          <ListChecks
+            size={22}
+            className="text-[var(--md-sys-color-primary)]"
+          />
+          <h2 className="text-xl font-bold">{labels.objectives}</h2>
         </div>
 
-        <ul className="space-y-3">
+        <ul className="grid gap-x-10 sm:grid-cols-2">
           {lesson.objectives[locale].map((objective, index) => (
-            <li key={index} className="flex items-start gap-3 text-sm leading-7">
+            <li
+              key={index}
+              className="flex items-start gap-3 border-b border-[var(--md-sys-color-outline-variant)] py-4 text-sm leading-7"
+            >
               <CheckCircle2
                 size={18}
-                className="mt-1 shrink-0"
-                style={{ color: "var(--md-sys-color-primary)" }}
+                className="mt-1 shrink-0 text-[var(--md-sys-color-primary)]"
               />
-              <span style={{ color: "var(--md-sys-color-on-surface)" }}>
-                {objective}
-              </span>
+              <span>{objective}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mb-12">
+      {/* Lesson content */}
+      <section className="mt-14">
         <div className="mb-7 flex items-center gap-3">
           <BookOpen
             size={23}
-            style={{ color: "var(--md-sys-color-primary)" }}
+            className="text-[var(--md-sys-color-primary)]"
           />
-          <h2
-            className="text-2xl font-bold"
-            style={{ color: "var(--md-sys-color-on-surface)" }}
-          >
-            {labels.reading}
-          </h2>
+          <h2 className="text-2xl font-bold">{labels.reading}</h2>
         </div>
 
-        <div className="space-y-8">
+        <div className="divide-y divide-[var(--md-sys-color-outline-variant)] border-t border-[var(--md-sys-color-outline-variant)]">
           {content.sections.map((section) => (
-            <article
-              key={section.id}
-              className="rounded-3xl border p-6 sm:p-8"
-              style={{
-                background: "var(--md-sys-color-surface-container-low)",
-                borderColor: "var(--md-sys-color-outline-variant)",
-              }}
-            >
-              <h3
-                className="mb-5 text-xl font-bold leading-snug sm:text-2xl"
-                style={{ color: "var(--md-sys-color-on-surface)" }}
-              >
+            <article key={section.id} className="py-8 sm:py-9">
+              <h3 className="mb-5 text-xl font-bold leading-snug sm:text-2xl">
                 {section.title[locale]}
               </h3>
 
-              <div className="space-y-4">
+              <div className="max-w-4xl space-y-4">
                 {section.paragraphs[locale].map((paragraph, index) => (
                   <p
                     key={index}
-                    className="text-[15px] leading-8"
-                    style={{ color: "var(--md-sys-color-on-surface-variant)" }}
+                    className="text-[15px] leading-8 text-[var(--md-sys-color-on-surface-variant)]"
                   >
                     {paragraph}
                   </p>
@@ -393,7 +349,7 @@ export function LessonPage({
               </div>
 
               {section.bullets && (
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-5 max-w-4xl space-y-3">
                   {section.bullets[locale].map((bullet, index) => (
                     <li
                       key={index}
@@ -401,10 +357,9 @@ export function LessonPage({
                     >
                       <Circle
                         size={8}
-                        className="mt-2.5 shrink-0"
-                        style={{ color: "var(--md-sys-color-primary)" }}
+                        className="mt-2.5 shrink-0 fill-[var(--md-sys-color-primary)] text-[var(--md-sys-color-primary)]"
                       />
-                      <span style={{ color: "var(--md-sys-color-on-surface)" }}>
+                      <span className="text-[var(--md-sys-color-on-surface)]">
                         {bullet}
                       </span>
                     </li>
@@ -413,21 +368,21 @@ export function LessonPage({
               )}
 
               {section.example && (
-                <div
-                  className="mt-7 rounded-2xl p-5"
-                  style={{
-                    background: "var(--md-sys-color-secondary-container)",
-                    color: "var(--md-sys-color-on-secondary-container)",
-                  }}
-                >
-                  <h4 className="mb-3 flex items-center gap-2 font-bold">
-                    <Lightbulb size={18} />
+                <div className="mt-7 border-l-2 border-[var(--md-sys-color-primary)] py-2 pl-5 sm:pl-6">
+                  <h4 className="mb-3 flex items-center gap-2 font-bold text-[var(--md-sys-color-on-surface)]">
+                    <Lightbulb
+                      size={18}
+                      className="text-[var(--md-sys-color-primary)]"
+                    />
                     {section.example.title[locale]}
                   </h4>
 
                   <ul className="space-y-2">
                     {section.example.lines[locale].map((line, index) => (
-                      <li key={index} className="text-sm leading-7">
+                      <li
+                        key={index}
+                        className="text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]"
+                      >
                         {line}
                       </li>
                     ))}
@@ -439,159 +394,112 @@ export function LessonPage({
         </div>
       </section>
 
-      <section
-        className="mb-8 rounded-3xl border p-6 sm:p-8"
-        style={{
-          background: "var(--md-sys-color-surface-container)",
-          borderColor: "var(--md-sys-color-outline-variant)",
-        }}
-      >
-        <div className="mb-5 flex items-center gap-3">
+      {/* Key takeaways */}
+      <section className="mt-12 border-y border-[var(--md-sys-color-outline-variant)] py-8">
+        <div className="mb-6 flex items-center gap-3">
           <Trophy
             size={23}
-            style={{ color: "var(--md-sys-color-primary)" }}
+            className="text-[var(--md-sys-color-primary)]"
           />
-          <h2
-            className="text-xl font-bold"
-            style={{ color: "var(--md-sys-color-on-surface)" }}
-          >
-            {labels.keyPoints}
-          </h2>
+          <h2 className="text-xl font-bold">{labels.keyPoints}</h2>
         </div>
 
-        <ol className="space-y-4">
+        <ol className="grid gap-x-10 sm:grid-cols-2">
           {content.keyTakeaways[locale].map((point, index) => (
-            <li key={index} className="flex items-start gap-3">
-              <span
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
-                style={{
-                  background: "var(--md-sys-color-primary-container)",
-                  color: "var(--md-sys-color-on-primary-container)",
-                }}
-              >
-                {index + 1}
+            <li
+              key={index}
+              className="flex items-start gap-3 border-b border-[var(--md-sys-color-outline-variant)] py-4"
+            >
+              <span className="shrink-0 text-sm font-bold tabular-nums text-[var(--md-sys-color-primary)]">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <p
-                className="text-sm leading-7"
-                style={{ color: "var(--md-sys-color-on-surface)" }}
-              >
-                {point}
-              </p>
+              <p className="text-sm leading-7">{point}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section
-        className="mb-8 rounded-3xl border p-6 sm:p-8"
-        style={{
-          background: "var(--md-sys-color-surface-container-low)",
-          borderColor: "var(--md-sys-color-outline-variant)",
-        }}
-      >
-        <div className="mb-5 flex items-center gap-3">
+      {/* Practical activity */}
+      <section className="mt-12">
+        <div className="mb-6 flex items-center gap-3">
           <Lightbulb
             size={23}
-            style={{ color: "var(--md-sys-color-primary)" }}
+            className="text-[var(--md-sys-color-primary)]"
           />
-          <h2
-            className="text-xl font-bold"
-            style={{ color: "var(--md-sys-color-on-surface)" }}
-          >
-            {labels.activity}
-          </h2>
+          <h2 className="text-xl font-bold">{labels.activity}</h2>
         </div>
 
-        <h3
-          className="mb-4 font-semibold"
-          style={{ color: "var(--md-sys-color-on-surface)" }}
-        >
+        <h3 className="mb-5 text-lg font-semibold">
           {content.activity.title[locale]}
         </h3>
 
-        <ol className="mb-6 list-inside list-decimal space-y-3">
+        <ol className="max-w-4xl list-inside list-decimal space-y-4">
           {content.activity.instructions[locale].map((instruction, index) => (
             <li
               key={index}
-              className="text-sm leading-7"
-              style={{ color: "var(--md-sys-color-on-surface-variant)" }}
+              className="text-sm leading-8 text-[var(--md-sys-color-on-surface-variant)]"
             >
               {instruction}
             </li>
           ))}
         </ol>
 
-        <div
-          className="rounded-2xl p-5"
-          style={{
-            background: "var(--md-sys-color-tertiary-container)",
-            color: "var(--md-sys-color-on-tertiary-container)",
-          }}
-        >
-          <p className="mb-2 text-sm font-bold">{labels.reflection}</p>
-          <p className="text-sm leading-7">
+        <div className="mt-8 border-l-2 border-[var(--md-sys-color-tertiary)] py-2 pl-5 sm:pl-6">
+          <p className="mb-2 text-sm font-bold text-[var(--md-sys-color-tertiary)]">
+            {labels.reflection}
+          </p>
+          <p className="max-w-4xl text-sm leading-8 text-[var(--md-sys-color-on-surface-variant)]">
             {content.activity.reflection[locale]}
           </p>
         </div>
       </section>
 
-      <section
-        className="mb-10 rounded-3xl border p-6 sm:p-8"
-        style={{
-          background: "var(--md-sys-color-surface-container)",
-          borderColor: "var(--md-sys-color-outline-variant)",
-        }}
-      >
+      {/* Quiz */}
+      <section className="mt-14 border-t border-[var(--md-sys-color-outline-variant)] pt-9">
         <div className="mb-2 flex items-center gap-3">
           <ListChecks
             size={23}
-            style={{ color: "var(--md-sys-color-primary)" }}
+            className="text-[var(--md-sys-color-primary)]"
           />
-          <h2
-            className="text-xl font-bold"
-            style={{ color: "var(--md-sys-color-on-surface)" }}
-          >
-            {labels.quiz}
-          </h2>
+          <h2 className="text-xl font-bold">{labels.quiz}</h2>
         </div>
 
-        <p
-          className="mb-7 text-sm leading-7"
-          style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-        >
+        <p className="mb-8 text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
           {labels.quizDescription}
         </p>
 
-        <div className="space-y-8">
+        <div className="divide-y divide-[var(--md-sys-color-outline-variant)] border-t border-[var(--md-sys-color-outline-variant)]">
           {content.quiz.map((question, questionIndex) => {
             const selected = selectedAnswers[questionIndex];
             const hasAnswered = selected !== undefined;
             const isCorrect = selected === question.answerIndex;
 
             return (
-              <article key={questionIndex}>
-                <h3
-                  className="mb-4 font-semibold leading-7"
-                  style={{ color: "var(--md-sys-color-on-surface)" }}
-                >
+              <article key={questionIndex} className="py-7">
+                <h3 className="mb-5 font-semibold leading-7">
                   {questionIndex + 1}. {question.question[locale]}
                 </h3>
 
-                <div className="grid gap-3">
+                <div className="grid gap-2">
                   {question.options[locale].map((option, optionIndex) => {
                     const isSelected = selected === optionIndex;
                     const isAnswer = question.answerIndex === optionIndex;
 
-                    let background = "var(--md-sys-color-surface-container-low)";
-                    let border = "var(--md-sys-color-outline-variant)";
+                    let background =
+                      "var(--md-sys-color-surface-container-low)";
+                    let border =
+                      "var(--md-sys-color-outline-variant)";
                     let color = "var(--md-sys-color-on-surface)";
 
                     if (hasAnswered && isAnswer) {
-                      background = "var(--md-sys-color-primary-container)";
+                      background =
+                        "var(--md-sys-color-primary-container)";
                       border = "var(--md-sys-color-primary)";
-                      color = "var(--md-sys-color-on-primary-container)";
+                      color =
+                        "var(--md-sys-color-on-primary-container)";
                     } else if (isSelected && !isCorrect) {
-                      background = "var(--md-sys-color-error-container)";
+                      background =
+                        "var(--md-sys-color-error-container)";
                       border = "var(--md-sys-color-error)";
                       color = "var(--md-sys-color-on-error-container)";
                     }
@@ -601,14 +509,22 @@ export function LessonPage({
                         key={optionIndex}
                         type="button"
                         disabled={hasAnswered}
-                        onClick={() => handleAnswer(questionIndex, optionIndex)}
-                        className="flex items-center gap-3 rounded-2xl border p-4 text-left text-sm leading-6 transition-colors disabled:cursor-default"
-                        style={{ background, borderColor: border, color }}
+                        aria-pressed={isSelected}
+                        onClick={() =>
+                          handleAnswer(questionIndex, optionIndex)
+                        }
+                        className="flex items-center gap-3 border px-4 py-3.5 text-left text-sm leading-6 transition-colors disabled:cursor-default"
+                        style={{
+                          background,
+                          borderColor: border,
+                          color,
+                        }}
                       >
                         <span
-                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                          className="flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold"
                           style={{
-                            background: "var(--md-sys-color-surface-container-high)",
+                            background:
+                              "var(--md-sys-color-surface-container-high)",
                           }}
                         >
                           {String.fromCharCode(65 + optionIndex)}
@@ -621,20 +537,24 @@ export function LessonPage({
 
                 {hasAnswered && (
                   <div
-                    className="mt-4 rounded-2xl p-4"
+                    className="mt-5 border-l-2 py-2 pl-4"
                     style={{
-                      background: isCorrect
-                        ? "var(--md-sys-color-primary-container)"
-                        : "var(--md-sys-color-error-container)",
-                      color: isCorrect
-                        ? "var(--md-sys-color-on-primary-container)"
-                        : "var(--md-sys-color-on-error-container)",
+                      borderColor: isCorrect
+                        ? "var(--md-sys-color-primary)"
+                        : "var(--md-sys-color-error)",
                     }}
                   >
-                    <p className="mb-2 text-sm font-bold">
+                    <p
+                      className="mb-2 text-sm font-bold"
+                      style={{
+                        color: isCorrect
+                          ? "var(--md-sys-color-primary)"
+                          : "var(--md-sys-color-error)",
+                      }}
+                    >
                       {isCorrect ? labels.correct : labels.incorrect}
                     </p>
-                    <p className="text-sm leading-7">
+                    <p className="text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
                       {labels.explanation}：{question.explanation[locale]}
                     </p>
                   </div>
@@ -644,19 +564,14 @@ export function LessonPage({
           })}
         </div>
 
-        <div
-          className="mt-8 rounded-2xl p-5"
-          style={{
-            background: "var(--md-sys-color-surface-container-high)",
-            color: "var(--md-sys-color-on-surface)",
-          }}
-        >
+        {/* Quiz result */}
+        <div className="mt-7 border-t border-[var(--md-sys-color-outline-variant)] pt-6">
           {quizFinished ? (
             <>
-              <p className="mb-2 font-bold">
+              <p className="font-bold">
                 {labels.score}：{correctCount} {labels.of} {content.quiz.length}
               </p>
-              <p className="text-sm leading-7">
+              <p className="mt-2 text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
                 {correctCount === content.quiz.length
                   ? labels.allCorrect
                   : labels.quizDescription}
@@ -664,58 +579,43 @@ export function LessonPage({
               <button
                 type="button"
                 onClick={handleRetry}
-                className="mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
-                style={{
-                  background: "var(--md-sys-color-primary)",
-                  color: "var(--md-sys-color-on-primary)",
-                }}
+                className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition-opacity hover:opacity-90"
               >
                 <RotateCcw size={16} />
                 {labels.retry}
               </button>
             </>
           ) : (
-            <p className="text-sm leading-7">
+            <p className="text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
               {labels.quizIncomplete}（{answeredCount}/{content.quiz.length}）
             </p>
           )}
         </div>
       </section>
 
-      <section
-        className="mb-10 rounded-3xl border p-6 sm:p-8"
-        style={{
-          background: "var(--md-sys-color-surface-container-low)",
-          borderColor: "var(--md-sys-color-outline-variant)",
-        }}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-5">
+      {/* Completion */}
+      <section className="mt-12 border-y border-[var(--md-sys-color-outline-variant)] py-7">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="mb-2 flex items-center gap-2">
               {isCompleted ? (
                 <CheckCircle2
                   size={22}
-                  style={{ color: "var(--md-sys-color-primary)" }}
+                  className="text-[var(--md-sys-color-primary)]"
                 />
               ) : (
                 <Circle
                   size={22}
-                  style={{ color: "var(--md-sys-color-on-surface-variant)" }}
+                  className="text-[var(--md-sys-color-on-surface-variant)]"
                 />
               )}
 
-              <h2
-                className="font-bold"
-                style={{ color: "var(--md-sys-color-on-surface)" }}
-              >
+              <h2 className="font-bold">
                 {isCompleted ? labels.completed : labels.complete}
               </h2>
             </div>
 
-            <p
-              className="text-sm leading-7"
-              style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-            >
+            <p className="text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
               {isCompleted
                 ? labels.completed
                 : labels.objectivesEmpty}
@@ -726,7 +626,7 @@ export function LessonPage({
             type="button"
             disabled={!progressLoaded}
             onClick={handleCompletionToggle}
-            className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-opacity disabled:opacity-50"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-full px-6 py-3 text-sm font-bold transition-opacity disabled:opacity-50 sm:self-center"
             style={{
               background: isCompleted
                 ? "var(--md-sys-color-secondary-container)"
@@ -742,40 +642,29 @@ export function LessonPage({
         </div>
       </section>
 
-      <nav className="grid gap-4 sm:grid-cols-2">
+      {/* Lesson navigation */}
+      <nav className="mt-8 grid gap-6 border-b border-[var(--md-sys-color-outline-variant)] pb-7 sm:grid-cols-2">
         {navigation.previous ? (
           <Link
             href={lessonUrl(locale, stage.id, navigation.previous.id)}
-            className="flex items-center gap-3 rounded-2xl border p-5 transition-colors hover:bg-[var(--md-sys-color-surface-container)]"
-            style={{ borderColor: "var(--md-sys-color-outline-variant)" }}
+            className="group flex items-center gap-3"
           >
             <ArrowLeft
               size={20}
-              style={{ color: "var(--md-sys-color-primary)" }}
+              className="shrink-0 text-[var(--md-sys-color-on-surface-variant)] transition-transform group-hover:-translate-x-1 group-hover:text-[var(--md-sys-color-primary)]"
             />
             <div className="min-w-0">
-              <p
-                className="mb-1 text-xs"
-                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-              >
+              <p className="mb-1 text-xs text-[var(--md-sys-color-on-surface-variant)]">
                 {labels.previous}
               </p>
-              <p
-                className="truncate text-sm font-semibold"
-                style={{ color: "var(--md-sys-color-on-surface)" }}
-              >
+              <p className="truncate text-sm font-semibold transition-colors group-hover:text-[var(--md-sys-color-primary)]">
                 {navigation.previous.title[locale]}
               </p>
             </div>
           </Link>
         ) : (
-          <div
-            className="rounded-2xl border p-5 text-sm"
-            style={{
-              borderColor: "var(--md-sys-color-outline-variant)",
-              color: "var(--md-sys-color-on-surface-variant)",
-            }}
-          >
+          <div className="flex items-center gap-3 text-sm text-[var(--md-sys-color-on-surface-variant)]">
+            <ArrowLeft size={20} />
             {labels.noPrevious}
           </div>
         )}
@@ -783,51 +672,37 @@ export function LessonPage({
         {navigation.next ? (
           <Link
             href={lessonUrl(locale, stage.id, navigation.next.id)}
-            className="flex items-center justify-end gap-3 rounded-2xl border p-5 text-right transition-colors hover:bg-[var(--md-sys-color-surface-container)]"
-            style={{ borderColor: "var(--md-sys-color-outline-variant)" }}
+            className="group flex items-center justify-end gap-3 text-right"
           >
             <div className="min-w-0">
-              <p
-                className="mb-1 text-xs"
-                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-              >
+              <p className="mb-1 text-xs text-[var(--md-sys-color-on-surface-variant)]">
                 {labels.next}
               </p>
-              <p
-                className="truncate text-sm font-semibold"
-                style={{ color: "var(--md-sys-color-on-surface)" }}
-              >
+              <p className="truncate text-sm font-semibold transition-colors group-hover:text-[var(--md-sys-color-primary)]">
                 {navigation.next.title[locale]}
               </p>
             </div>
             <ArrowRight
               size={20}
-              style={{ color: "var(--md-sys-color-primary)" }}
+              className="shrink-0 text-[var(--md-sys-color-on-surface-variant)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--md-sys-color-primary)]"
             />
           </Link>
         ) : (
           <Link
             href={`/${locale}/music-theory/${stage.id}`}
-            className="flex items-center justify-end gap-3 rounded-2xl border p-5 text-right transition-colors hover:bg-[var(--md-sys-color-surface-container)]"
-            style={{ borderColor: "var(--md-sys-color-outline-variant)" }}
+            className="group flex items-center justify-end gap-3 text-right"
           >
-            <div>
-              <p
-                className="mb-1 text-xs"
-                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-              >
+            <div className="min-w-0">
+              <p className="mb-1 text-xs text-[var(--md-sys-color-on-surface-variant)]">
                 {labels.nextStage}
               </p>
-              <p
-                className="text-sm font-semibold"
-                style={{ color: "var(--md-sys-color-primary)" }}
-              >
+              <p className="text-sm font-semibold text-[var(--md-sys-color-primary)]">
                 {labels.nextStageDescription}
               </p>
             </div>
             <ArrowRight
               size={20}
-              style={{ color: "var(--md-sys-color-primary)" }}
+              className="shrink-0 text-[var(--md-sys-color-primary)]"
             />
           </Link>
         )}

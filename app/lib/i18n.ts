@@ -34,6 +34,7 @@ export const messages = {
       encyclopedia: "虚拟歌手百科",
       musicTheory: "音乐理论",
       favoriteSinger: "我的主题",
+      club: "Club",
       community: "社群",
     },
     common: {
@@ -183,6 +184,7 @@ export const messages = {
       encyclopedia: "Encyclopedia",
       musicTheory: "Music Theory",
       favoriteSinger: "My Theme",
+      club: "Club",
       community: "Community",
     },
     common: {
@@ -336,6 +338,7 @@ export const messages = {
       encyclopedia: "バーチャルシンガー図鑑",
       musicTheory: "音楽理論",
       favoriteSinger: "マイテーマ",
+      club: "クラブ",
       community: "コミュニティ",
     },
     common: {
