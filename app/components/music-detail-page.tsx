@@ -9,8 +9,10 @@ import {
   Music2,
   UserRound,
 } from "lucide-react";
+
 import type { Locale } from "../lib/i18n";
 import type { MusicSong } from "../lib/music";
+import { SongArtwork } from "./song-artwork";
 
 type MusicDetailPageProps = {
   locale: Locale;
@@ -131,92 +133,102 @@ export function MusicDetailPage({
 
   return (
     <main className="min-h-screen bg-[var(--md-sys-color-background)] text-[var(--md-sys-color-on-background)]">
-      <div className="mx-auto max-w-5xl px-5 pb-24 pt-8 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 pb-24 pt-8 sm:px-8">
         <Link
           href={`/${locale}/music`}
-          className="mb-12 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)] transition hover:bg-[var(--md-sys-color-surface-container)]"
+          className="mb-10 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)] transition hover:bg-[var(--md-sys-color-surface-container)]"
         >
           <ArrowLeft size={16} />
           {t.back}
         </Link>
 
-        {/* Song heading */}
-        <section className="border-b border-[var(--md-sys-color-outline-variant)] pb-10 sm:pb-12">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
-            <Music2 size={15} />
-            {t.eyebrow}
+        {/* Song heading and artwork */}
+        <section className="grid items-center gap-8 border-b border-[var(--md-sys-color-outline-variant)] pb-10 sm:gap-12 sm:pb-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="mx-auto w-full max-w-md md:mx-0 md:max-w-none">
+            <SongArtwork
+              src={song.cover}
+              alt={`${song.title} cover`}
+              className="aspect-square w-full"
+            />
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-            {song.engines.map((engine, index) => (
-              <span
-                key={engine}
-                className="inline-flex items-center gap-3 font-medium text-[var(--md-sys-color-primary)]"
-              >
-                {index > 0 && (
-                  <span className="text-[var(--md-sys-color-outline)]">
-                    /
-                  </span>
-                )}
-                {engine}
-              </span>
-            ))}
-          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
+              <Music2 size={15} />
+              {t.eyebrow}
+            </div>
 
-          <h1 className="mt-5 max-w-4xl break-words text-4xl font-bold tracking-tight sm:text-6xl">
-            {song.title}
-          </h1>
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+              {song.engines.map((engine, index) => (
+                <span
+                  key={engine}
+                  className="inline-flex items-center gap-3 font-medium text-[var(--md-sys-color-primary)]"
+                >
+                  {index > 0 && (
+                    <span className="text-[var(--md-sys-color-outline)]">
+                      /
+                    </span>
+                  )}
+                  {engine}
+                </span>
+              ))}
+            </div>
 
-          {song.aliases.length > 0 && (
-            <p className="mt-4 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
-              <span className="mr-2 font-medium text-[var(--md-sys-color-on-surface)]">
-                {t.aliases}
-              </span>
-              {song.aliases.join(" / ")}
+            <h1 className="mt-5 break-words text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              {song.title}
+            </h1>
+
+            {song.aliases.length > 0 && (
+              <p className="mt-4 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
+                <span className="mr-2 font-medium text-[var(--md-sys-color-on-surface)]">
+                  {t.aliases}
+                </span>
+                {song.aliases.join(" / ")}
+              </p>
+            )}
+
+            <p className="mt-7 text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
+              {song.description[locale]}
             </p>
-          )}
 
-          <p className="mt-7 max-w-3xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
-            {song.description[locale]}
-          </p>
+            {/* External links */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              {song.official.url !== song.bilibili?.url && (
+                <a
+                  href={song.official.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition hover:opacity-85"
+                >
+                  {t.official}
+                  <ExternalLink size={15} />
+                </a>
+              )}
 
-          {/* External links */}
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            {song.official.url !== song.bilibili?.url && (
-              <a
-                href={song.official.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition hover:opacity-85"
-              >
-                {t.official}
-                <ExternalLink size={15} />
-              </a>
-            )}
+              {song.bilibili && (
+                <a
+                  href={song.bilibili.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
+                >
+                  {t.bilibili}
+                  <ExternalLink size={14} />
+                </a>
+              )}
 
-            {song.bilibili && (
-              <a
-                href={song.bilibili.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
-              >
-                {t.bilibili}
-                <ExternalLink size={14} />
-              </a>
-            )}
-
-            {song.moegirl && (
-              <a
-                href={song.moegirl.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
-              >
-                {t.reference}
-                <ExternalLink size={14} />
-              </a>
-            )}
+              {song.moegirl && (
+                <a
+                  href={song.moegirl.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
+                >
+                  {t.reference}
+                  <ExternalLink size={14} />
+                </a>
+              )}
+            </div>
           </div>
         </section>
 

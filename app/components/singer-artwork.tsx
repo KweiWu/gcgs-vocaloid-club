@@ -16,6 +16,13 @@ const singerImages: Record<string, string> = {
   "megurine-luka": "/images/singers/megurine-luka.png",
   meiko: "/images/singers/meiko.png",
   kaito: "/images/singers/kaito.png",
+
+  "luo-tianyi": "/images/singers/luo-tianyi.jpg",
+  "yuezheng-ling": "/images/singers/yuezheng-ling.svg",
+  "yanhe": "/images/singers/yanhe.jpg",
+  "yuezheng-longya": "/images/singers/yuezheng-longya.jpg",
+  "zhengyu-moke": "/images/singers/zhengyu-moke.jpg",
+  "mo-qingxian": "/images/singers/mo-qingxian.jpg",
 };
 
 export function SingerArtwork({
@@ -37,6 +44,7 @@ export function SingerArtwork({
         fill
         sizes={sizes}
         priority={priority}
+        unoptimized
         className="object-contain object-bottom"
       />
     </div>

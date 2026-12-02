@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
+  CalendarDays,
   Compass,
   Home,
   Mic2,
@@ -21,7 +22,9 @@ import {
 
 import { singers } from "../lib/singers";
 import { getSingerTheme } from "../lib/singer-themes";
+import { musicSongs } from "../lib/music";
 import { SingerArtwork } from "./singer-artwork";
+import { SongArtwork } from "./song-artwork";
 import { SingerThemeSelector } from "./singer-theme-selector";
 import { useSingerTheme } from "./theme-provider";
 
@@ -77,10 +80,10 @@ export function HomePage({ locale }: HomePageProps) {
 
     encyclopedia:
       locale === "zh-CN"
-        ? ["初音未来", "镜音双子", "巡音流歌"]
+        ? ["初音未来", "洛天依", "镜音连"]
         : locale === "ja"
-          ? ["初音ミク", "鏡音リン・レン", "巡音ルカ"]
-          : ["Hatsune Miku", "Kagamine Rin & Len", "Megurine Luka"],
+          ? ["初音ミク", "洛天依", "鏡音レン"]
+          : ["Hatsune Miku", "Luo Tianyi", "Kagamine Len"],
 
     theory:
       locale === "zh-CN"
@@ -108,6 +111,23 @@ export function HomePage({ locale }: HomePageProps) {
           ? "コンテンツを準備中"
           : "Content in development",
   };
+
+  // Homepage featured singers: Miku, Luo Tianyi, Kagamine Len.
+  // The complete singer encyclopedia remains unchanged.
+  const featuredSingerIds = [
+    "hatsune-miku",
+    "luo-tianyi",
+    "kagamine-len",
+  ];
+
+  const featuredSingers = featuredSingerIds
+    .map((id) => singers.find((singer) => singer.id === id))
+    .filter((singer) => singer !== undefined);
+
+  // Automatically feature the three most recently released songs.
+  const featuredSongs = [...musicSongs]
+    .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))
+    .slice(0, 3);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -383,7 +403,7 @@ export function HomePage({ locale }: HomePageProps) {
         id="main-content"
         className="min-h-screen pb-24 lg:pb-0 lg:pl-20"
       >
-        {/* Hero — Typography only */}
+        {/* Hero */}
         <section
           id="home"
           aria-labelledby="home-heading"
@@ -601,19 +621,19 @@ export function HomePage({ locale }: HomePageProps) {
                       <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                   ) : (
-                    <div className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-surface-container)] px-4 py-2 text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)]">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: section.color }}
-                      />
-                      {sectionLabels.comingSoon}
-                    </div>
+                    <Link
+                      href={`/${locale}/music`}
+                      className="mt-7 md3-state-layer inline-flex items-center gap-3 rounded-full bg-[var(--md-sys-color-secondary-container)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-secondary-container)] transition-all hover:gap-4"
+                    >
+                      {t.common.learnMore}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
                   )}
                 </div>
 
                 {section.id === "encyclopedia" ? (
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-                    {singers.map((singer, index) => {
+                    {featuredSingers.map((singer, index) => {
                       const theme = getSingerTheme(singer.themeId);
 
                       return (
@@ -682,89 +702,86 @@ export function HomePage({ locale }: HomePageProps) {
                     })}
                   </div>
                 ) : section.id === "music" ? (
-                  <div className="grid grid-cols-2 gap-4 sm:gap-5">
-                    {section.labels.map((label, index) => (
+                  <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    {featuredSongs.map((song, index) => (
                       <Link
-                        key={label}
-                        href={`/${locale}/music`}
-                        className={`md3-state-layer group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] p-5 transition-colors duration-200 sm:min-h-56 sm:p-7 ${
-                          index === 0
-                            ? "row-span-2 min-h-[25rem] sm:min-h-[29rem]"
-                            : ""
-                        }`}
+                        key={song.id}
+                        href={`/${locale}/music/${song.id}`}
+                        className="md3-state-layer group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] transition-colors duration-200 hover:border-[var(--md-sys-color-primary)]"
                       >
-                        <div
-                          aria-hidden="true"
-                          className="absolute -right-8 -top-8 h-36 w-36 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-40"
-                          style={{ backgroundColor: section.color }}
-                        />
+                        <div className="relative overflow-hidden">
+                          <SongArtwork
+                            src={song.cover}
+                            alt={`${song.title} cover`}
+                            className="aspect-[16/9] w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
 
-                        <div className="relative flex items-center justify-between">
-                          <span className="text-xs font-bold tracking-[0.2em] text-[var(--md-sys-color-outline)]">
-                            MUSIC / 0{index + 1}
-                          </span>
-                          <span
-                            className="flex h-9 w-9 items-center justify-center rounded-full text-lg"
-                            style={{
-                              backgroundColor: `${section.color}30`,
-                            }}
-                          >
-                            {index === 0
-                              ? "♫"
-                              : index === 1
-                                ? "▤"
-                                : "♪"}
+                          <span className="absolute left-3 top-3 rounded-full bg-[var(--md-sys-color-surface)]/90 px-3 py-1.5 text-[10px] font-bold tracking-widest text-[var(--md-sys-color-on-surface)] backdrop-blur-sm">
+                            MUSIC · {String(index + 1).padStart(2, "0")}
                           </span>
                         </div>
 
-                        <div className="relative mt-8">
-                          <div
-                            aria-hidden="true"
-                            className={`mb-5 flex items-center justify-center rounded-2xl border border-white/20 ${
-                              index === 0
-                                ? "aspect-square w-full max-w-48"
-                                : "h-16 w-16"
-                            }`}
-                            style={{
-                              backgroundColor:
-                                "var(--md-sys-color-tertiary-container)",
-                              color:
-                                "var(--md-sys-color-on-tertiary-container)",
-                            }}
-                          >
-                            <span
-                              className={`font-serif text-white/90 ${
-                                index === 0 ? "text-7xl" : "text-3xl"
-                              }`}
-                            >
-                              {index === 0
-                                ? "♫"
-                                : index === 1
-                                  ? "▤"
-                                  : "♪"}
+                        <div className="flex flex-1 flex-col p-5">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--md-sys-color-primary)]">
+                            {song.engines.join(" / ")}
+                            <span className="text-[var(--md-sys-color-outline)]">
+                              ·
+                            </span>
+                            {song.language === "ja"
+                              ? locale === "zh-CN"
+                                ? "日语"
+                                : locale === "ja"
+                                  ? "日本語"
+                                  : "Japanese"
+                              : song.language === "zh"
+                                ? locale === "zh-CN"
+                                  ? "中文"
+                                  : locale === "ja"
+                                    ? "中国語"
+                                    : "Chinese"
+                                : song.language === "en"
+                                  ? locale === "zh-CN"
+                                    ? "英语"
+                                    : locale === "ja"
+                                      ? "英語"
+                                      : "English"
+                                  : locale === "zh-CN"
+                                    ? "其他"
+                                    : locale === "ja"
+                                      ? "その他"
+                                      : "Other"}
+                          </div>
+
+                          <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight transition-colors group-hover:text-[var(--md-sys-color-primary)]">
+                            {song.title}
+                          </h3>
+
+                          <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
+                            {song.description[locale]}
+                          </p>
+
+                          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--md-sys-color-outline-variant)] pt-4 mt-5">
+                            <span className="min-w-0 truncate text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                              {song.creators.join(" / ")}
+                            </span>
+
+                            <span className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[var(--md-sys-color-primary)]">
+                              <CalendarDays
+                                size={13}
+                                aria-hidden="true"
+                              />
+                              {song.releaseDate}
                             </span>
                           </div>
 
-                          <h3 className="text-lg font-bold leading-snug sm:text-xl">
-                            {label}
-                          </h3>
-                        </div>
-
-                        <div className="relative mt-5 flex items-center justify-between">
-                          <span className="text-xs font-medium text-[var(--md-sys-color-on-surface-variant)]">
-                            GCGS MUSIC
-                          </span>
-                          <span
-                            className="flex h-8 w-8 items-center justify-center rounded-full transition-transform group-hover:translate-x-1"
-                            style={{
-                              backgroundColor: `${section.color}30`,
-                            }}
-                          >
-                            <ArrowRight
-                              size={15}
-                              aria-hidden="true"
-                            />
-                          </span>
+                          <div className="mt-4 flex items-center justify-end">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] transition-transform group-hover:translate-x-1">
+                              <ArrowRight
+                                size={17}
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </div>
                         </div>
                       </Link>
                     ))}

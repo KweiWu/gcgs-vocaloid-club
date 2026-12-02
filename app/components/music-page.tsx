@@ -9,17 +9,23 @@ import {
   ArrowRight,
   CalendarDays,
   ExternalLink,
-  Music2,
   Search,
   SlidersHorizontal,
 } from "lucide-react";
+
 import {
   musicEngineOptions,
   musicLanguageOptions,
   musicSongs,
 } from "../lib/music";
-import type { MusicEngine, MusicLanguage } from "../lib/music";
+
+import type {
+  MusicEngine,
+  MusicLanguage,
+} from "../lib/music";
+
 import type { Locale } from "../lib/i18n";
+import { SongArtwork } from "./song-artwork";
 
 type MusicPageProps = {
   locale: Locale;
@@ -44,12 +50,10 @@ const copy = {
     vocals: "演唱声库",
     engine: "合成引擎",
     language: "歌曲语言",
-    releaseDate: "投稿日期",
     official: "官方投稿",
     reference: "资料来源",
     explore: "查看作品详情",
     sourceNote: "作品资料根据公开资料整理；投稿平台链接以原作者发布页面为准。",
-    emptyTag: "音乐作品",
     clear: "清除筛选",
   },
   en: {
@@ -71,13 +75,11 @@ const copy = {
     vocals: "Vocal Voices",
     engine: "Synthesis Engine",
     language: "Language",
-    releaseDate: "Posted",
     official: "Official Upload",
     reference: "Reference",
     explore: "Explore Song",
     sourceNote:
       "Song information is compiled from public references. Upload links lead to the original creators' publications.",
-    emptyTag: "Music",
     clear: "Clear Filters",
   },
   ja: {
@@ -99,13 +101,11 @@ const copy = {
     vocals: "歌唱音源",
     engine: "合成エンジン",
     language: "言語",
-    releaseDate: "投稿日",
     official: "公式投稿",
     reference: "参考資料",
     explore: "楽曲の詳細を見る",
     sourceNote:
       "楽曲情報は公開資料をもとに整理しています。投稿リンクは原作者による公開ページです。",
-    emptyTag: "音楽作品",
     clear: "フィルターを解除",
   },
 } satisfies Record<Locale, Record<string, string>>;
@@ -203,10 +203,9 @@ export function MusicPage({ locale }: MusicPageProps) {
           {t.back}
         </Link>
 
-        {/* Hero */}
+        {/* Page heading */}
         <section className="mb-14 border-b border-[var(--md-sys-color-outline-variant)] pb-10 sm:pb-12">
           <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
-            <Music2 size={15} />
             {t.eyebrow}
           </div>
 
@@ -315,7 +314,13 @@ export function MusicPage({ locale }: MusicPageProps) {
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--md-sys-color-outline-variant)] pt-4">
             <div className="flex items-center gap-3 text-xs text-[var(--md-sys-color-on-surface-variant)]">
               <ArrowDownAZ size={15} />
-              <label htmlFor="music-sort">{locale === "zh-CN" ? "排序方式" : locale === "ja" ? "並び替え" : "Sort by"}</label>
+              <label htmlFor="music-sort">
+                {locale === "zh-CN"
+                  ? "排序方式"
+                  : locale === "ja"
+                    ? "並び替え"
+                    : "Sort by"}
+              </label>
               <select
                 id="music-sort"
                 value={sort}
@@ -342,7 +347,7 @@ export function MusicPage({ locale }: MusicPageProps) {
           </div>
         </section>
 
-        {/* Collection heading */}
+        {/* Song collection */}
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-[var(--md-sys-color-primary)]">
@@ -362,35 +367,48 @@ export function MusicPage({ locale }: MusicPageProps) {
           </span>
         </div>
 
-        {/* Song list */}
         {filteredSongs.length > 0 ? (
           <div className="grid gap-x-5 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
             {filteredSongs.map((song) => (
               <article
                 key={song.id}
-                className="group flex min-h-[25rem] flex-col overflow-hidden rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] transition-colors duration-200 hover:border-[var(--md-sys-color-primary)]"
+                className="group flex min-h-[30rem] flex-col overflow-hidden rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] transition-colors duration-200 hover:border-[var(--md-sys-color-primary)]"
               >
-                {/* Song heading */}
-                <div className="relative flex min-h-36 flex-col justify-between bg-[var(--md-sys-color-surface-container-low)] p-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
-                      <Music2 size={15} />
+                {/* Artwork */}
+                <Link
+                  href={`/${locale}/music/${song.id}`}
+                  className="block overflow-hidden"
+                  aria-label={`${t.explore}: ${song.title}`}
+                >
+                  <SongArtwork
+                    src={song.cover}
+                    alt={`${song.title} cover`}
+                    className="aspect-[16/9] w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </Link>
+
+                {/* Song information */}
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold tracking-[0.14em] text-[var(--md-sys-color-primary)]">
                       MUSIC ARCHIVE
-                    </div>
+                    </span>
 
                     <span className="text-right text-xs text-[var(--md-sys-color-on-surface-variant)]">
                       {song.engines.join(" / ")}
                     </span>
                   </div>
 
-                  <h3 className="mt-7 text-2xl font-bold leading-tight tracking-tight">
-                    {song.title}
-                  </h3>
-                </div>
+                  <Link
+                    href={`/${locale}/music/${song.id}`}
+                    className="group/title"
+                  >
+                    <h3 className="text-2xl font-bold leading-tight tracking-tight transition-colors group-hover/title:text-[var(--md-sys-color-primary)]">
+                      {song.title}
+                    </h3>
+                  </Link>
 
-                <div className="flex flex-1 flex-col p-5">
-                  {/* Tags */}
-                  <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                  <div className="mb-4 mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                     <span className="font-semibold text-[var(--md-sys-color-primary)]">
                       {languageNames[locale][song.language]}
                     </span>
@@ -412,7 +430,6 @@ export function MusicPage({ locale }: MusicPageProps) {
                     {song.description[locale]}
                   </p>
 
-                  {/* Metadata */}
                   <div className="mt-5 space-y-3 text-xs leading-5 text-[var(--md-sys-color-on-surface-variant)]">
                     <p>
                       <span className="font-semibold text-[var(--md-sys-color-on-surface)]">
@@ -443,7 +460,7 @@ export function MusicPage({ locale }: MusicPageProps) {
                     </p>
                   </div>
 
-                  {/* Actions */}
+                  {/* Links and detail action */}
                   <div className="mt-auto flex items-center justify-between gap-3 border-t border-[var(--md-sys-color-outline-variant)] pt-4">
                     <div className="flex flex-wrap gap-x-4 gap-y-2">
                       <a
@@ -483,10 +500,6 @@ export function MusicPage({ locale }: MusicPageProps) {
           </div>
         ) : (
           <div className="border-y border-dashed border-[var(--md-sys-color-outline-variant)] px-6 py-20 text-center">
-            <Music2
-              size={36}
-              className="mx-auto mb-4 text-[var(--md-sys-color-on-surface-variant)]"
-            />
             <h3 className="text-xl font-bold">{t.noResults}</h3>
             <p className="mt-2 text-sm text-[var(--md-sys-color-on-surface-variant)]">
               {t.noResultsHint}
