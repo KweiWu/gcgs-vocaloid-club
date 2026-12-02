@@ -1,3 +1,4 @@
+
 import "server-only";
 
 const NOTION_API_BASE = "https://api.notion.com/v1";
@@ -16,17 +17,31 @@ const ACTIVITIES_DATA_SOURCE_ID =
 
 const CLUB_PAGE_ID = process.env.NOTION_CLUB_PAGE_ID;
 
+type UnknownRecord = Record<string, unknown>;
+
+export type NotionRichTextItem = {
+  plain_text?: string;
+  href?: string | null;
+  annotations?: {
+    code?: boolean;
+    bold?: boolean;
+    italic?: boolean;
+    strikethrough?: boolean;
+    underline?: boolean;
+  };
+};
+
 type NotionPage = {
   id: string;
   url?: string;
-  properties: Record<string, any>;
+  properties: Record<string, unknown>;
 };
 
 export type NotionBlock = {
   id: string;
   type: string;
   has_children?: boolean;
-  [key: string]: any;
+  [key: string]: unknown;
 };
 
 type NotionQueryResponse = {
@@ -79,6 +94,33 @@ export type ClubActivity = {
   featured: boolean;
   url: string;
 };
+
+function isRecord(value: unknown): value is UnknownRecord {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function getString(
+  record: UnknownRecord,
+  key: string,
+): string {
+  const value = record[key];
+  return typeof value === "string" ? value : "";
+}
+
+function getRichTextItems(value: unknown): NotionRichTextItem[] {
+  if (!Array.isArray(value)) return [];
+
+  return value.filter(
+    (item): item is NotionRichTextItem =>
+      isRecord(item) &&
+      (typeof item.plain_text === "string" ||
+        item.plain_text === undefined),
+  );
+}
 
 function requireEnvironment(
   value: string | undefined,
@@ -194,71 +236,96 @@ async function getAllBlockChildren(
   return blocks;
 }
 
-function getRichText(
-  property: any,
-): string {
-  if (!property) return "";
+function getRichText(property: unknown): string {
+  if (!isRecord(property)) return "";
 
-  const items = property.rich_text ?? property.title ?? [];
-
-  if (!Array.isArray(items)) return "";
+  const items = getRichTextItems(
+    property.rich_text ?? property.title,
+  );
 
   return items
-    .map((item: any) => item.plain_text ?? "")
+    .map((item) => item.plain_text ?? "")
     .join("");
 }
 
 function getTitle(
-  properties: Record<string, any>,
+  properties: Record<string, unknown>,
   name = "Name",
 ): string {
   return getRichText(properties[name]);
 }
 
 function getText(
-  properties: Record<string, any>,
+  properties: Record<string, unknown>,
   name: string,
 ): string {
   return getRichText(properties[name]);
 }
 
 function getSelect(
-  properties: Record<string, any>,
+  properties: Record<string, unknown>,
   name: string,
 ): string {
-  return properties[name]?.select?.name ?? "";
+  const property = properties[name];
+
+  if (!isRecord(property) || !isRecord(property.select)) {
+    return "";
+  }
+
+  return getString(property.select, "name");
 }
 
 function getDate(
-  properties: Record<string, any>,
+  properties: Record<string, unknown>,
   name: string,
 ): string {
-  return properties[name]?.date?.start ?? "";
+  const property = properties[name];
+
+  if (!isRecord(property) || !isRecord(property.date)) {
+    return "";
+  }
+
+  return getString(property.date, "start");
 }
 
 function getUrl(
-  properties: Record<string, any>,
+  properties: Record<string, unknown>,
   name: string,
 ): string {
-  return properties[name]?.url ?? "";
+  const property = properties[name];
+
+  return isRecord(property)
+    ? getString(property, "url")
+    : "";
 }
 
 function getCheckbox(
-  properties: Record<string, any>,
+  properties: Record<string, unknown>,
   name: string,
 ): boolean {
-  return properties[name]?.checkbox ?? false;
+  const property = properties[name];
+
+  if (!isRecord(property)) return false;
+
+  return property.checkbox === true;
 }
 
 function getMultiSelect(
-  properties: Record<string, any>,
+  properties: Record<string, unknown>,
   name: string,
 ): string[] {
-  const values = properties[name]?.multi_select;
+  const property = properties[name];
 
-  if (!Array.isArray(values)) return [];
+  if (!isRecord(property) || !Array.isArray(property.multi_select)) {
+    return [];
+  }
 
-  return values.map((item: any) => item.name);
+  return property.multi_select.flatMap((item: unknown) => {
+    if (!isRecord(item)) return [];
+
+    const itemName = getString(item, "name");
+    return itemName ? [itemName] : [];
+  });
 }
 
 function mapArticle(page: NotionPage): ClubArticle {
@@ -383,13 +450,13 @@ export async function getPublishedArticleById(
 export function getNotionBlockText(block: NotionBlock): string {
   const content = block[block.type];
 
-  if (!content) return "";
+  if (!isRecord(content)) return "";
 
-  const richText = content.rich_text ?? content.title;
-
-  if (!Array.isArray(richText)) return "";
+  const richText = getRichTextItems(
+    content.rich_text ?? content.title,
+  );
 
   return richText
-    .map((item: any) => item.plain_text ?? "")
+    .map((item) => item.plain_text ?? "")
     .join("");
 }

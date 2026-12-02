@@ -123,19 +123,40 @@ const copy = {
   },
 } as const;
 
+
 function getBlockText(block: NotionBlock): string {
   const content = block[block.type];
 
-  if (!content) return "";
+  if (
+    typeof content !== "object" ||
+    content === null ||
+    Array.isArray(content)
+  ) {
+    return "";
+  }
 
-  const richText = content.rich_text ?? content.title;
+  const record = content as Record<string, unknown>;
+  const richText = record.rich_text ?? record.title;
 
   if (!Array.isArray(richText)) return "";
 
   return richText
-    .map((item: { plain_text?: string }) => item.plain_text ?? "")
+    .map((item: unknown) => {
+      if (
+        typeof item !== "object" ||
+        item === null ||
+        Array.isArray(item)
+      ) {
+        return "";
+      }
+
+      const plainText = (item as Record<string, unknown>).plain_text;
+
+      return typeof plainText === "string" ? plainText : "";
+    })
     .join("");
 }
+
 
 function getClubIntroduction(blocks: NotionBlock[]): string {
   const paragraphs = blocks

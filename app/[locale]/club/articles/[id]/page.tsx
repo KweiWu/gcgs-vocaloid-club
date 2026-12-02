@@ -1,10 +1,14 @@
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
 export const instant = false;
+
 import {
   getPublishedArticleById,
   type NotionBlock,
+  type NotionRichTextItem,
 } from "@/app/lib/notion";
 
 const supportedLocales = ["zh-CN", "en", "ja"] as const;
@@ -39,19 +43,42 @@ const copy = {
   },
 } as const;
 
-function getRichText(block: NotionBlock): any[] {
-  const content = block[block.type];
-
-  if (!content) return [];
-
-  return content.rich_text ?? content.title ?? [];
+function isRecord(
+  value: unknown,
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
 }
 
-function RichText({ items }: { items: any[] }) {
+function getRichText(block: NotionBlock): NotionRichTextItem[] {
+  const content = block[block.type];
+
+  if (!isRecord(content)) return [];
+
+  const richText = content.rich_text ?? content.title;
+
+  if (!Array.isArray(richText)) return [];
+
+  return richText.filter(
+    (item): item is NotionRichTextItem =>
+      isRecord(item) &&
+      (typeof item.plain_text === "string" ||
+        item.plain_text === undefined),
+  );
+}
+
+function RichText({
+  items,
+}: {
+  items: NotionRichTextItem[];
+}) {
   return (
     <>
       {items.map((item, index) => {
-        let content: React.ReactNode = item.plain_text ?? "";
+        let content: ReactNode = item.plain_text ?? "";
 
         if (item.annotations?.code) {
           content = (
