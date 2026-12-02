@@ -34,6 +34,7 @@ export type NotionRichTextItem = {
 type NotionPage = {
   id: string;
   url?: string;
+  cover?: unknown;
   properties: Record<string, unknown>;
 };
 
@@ -65,6 +66,7 @@ export type ClubArticle = {
   excerpt: string;
   languages: string[];
   featured: boolean;
+  cover: string;
   url: string;
 };
 
@@ -120,6 +122,46 @@ function getRichTextItems(value: unknown): NotionRichTextItem[] {
       (typeof item.plain_text === "string" ||
         item.plain_text === undefined),
   );
+}
+
+/**
+ * 获取 Notion 文件或外部图片地址。
+ * 同时支持：
+ * - Notion 托管文件：file
+ * - 外部图片：external
+ */
+function getNotionFileUrl(value: unknown): string {
+  if (!isRecord(value)) return "";
+
+  for (const type of ["external", "file"]) {
+    const source = value[type];
+
+    if (isRecord(source)) {
+      const url = getString(source, "url");
+
+      if (url) return url;
+    }
+  }
+
+  return "";
+}
+
+/**
+ * 获取 Notion 页面封面地址。
+ */
+function getPageCoverUrl(cover: unknown): string {
+  return getNotionFileUrl(cover);
+}
+
+/**
+ * 获取 Notion 正文图片地址。
+ */
+export function getNotionBlockImageUrl(
+  block: NotionBlock,
+): string {
+  if (block.type !== "image") return "";
+
+  return getNotionFileUrl(block.image);
 }
 
 function requireEnvironment(
@@ -340,6 +382,7 @@ function mapArticle(page: NotionPage): ClubArticle {
     excerpt: getText(properties, "Excerpt"),
     languages: getMultiSelect(properties, "Language"),
     featured: getCheckbox(properties, "Featured"),
+    cover: getPageCoverUrl(page.cover),
     url: page.url ?? "",
   };
 }

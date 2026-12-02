@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 import type {
@@ -123,7 +124,6 @@ const copy = {
   },
 } as const;
 
-
 function getBlockText(block: NotionBlock): string {
   const content = block[block.type];
 
@@ -157,21 +157,22 @@ function getBlockText(block: NotionBlock): string {
     .join("");
 }
 
-
 function getClubIntroduction(blocks: NotionBlock[]): string {
   const paragraphs = blocks
     .filter((block) => block.type === "paragraph")
     .map(getBlockText)
     .filter(Boolean);
 
-  return paragraphs.find(
-    (text) =>
-      !text.includes("固定活动日期") &&
-      !text.includes("活动教室") &&
-      !text.includes("指导老师") &&
-      !text.includes("联系方式") &&
-      !text.includes("招新说明"),
-  ) ?? "";
+  return (
+    paragraphs.find(
+      (text) =>
+        !text.includes("固定活动日期") &&
+        !text.includes("活动教室") &&
+        !text.includes("指导老师") &&
+        !text.includes("联系方式") &&
+        !text.includes("招新说明"),
+    ) ?? ""
+  );
 }
 
 function formatDate(date: string, locale: Locale): string {
@@ -276,13 +277,27 @@ export default function ClubPage({
               {articles.map((article) => (
                 <article
                   key={article.id}
-                  className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-5 py-6 sm:flex-row sm:items-center"
                 >
-                  <div className="min-w-0">
+                  {article.cover && (
+                    <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-surface-container sm:w-48">
+                      <Image
+                        src={article.cover}
+                        alt={article.title || "Article cover"}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 640px) 100vw, 192px"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-3 text-xs text-on-surface-variant">
                       {article.category && (
                         <span>{article.category}</span>
                       )}
+
                       {article.publishDate && (
                         <span>
                           {formatDate(article.publishDate, locale)}
@@ -377,6 +392,7 @@ export default function ClubPage({
                         {t.original}: {work.originalArtist}
                       </span>
                     )}
+
                     {work.producers && (
                       <span>
                         {t.producer}: {work.producers}
@@ -425,6 +441,7 @@ export default function ClubPage({
                         {t.eventTime}: {activity.time}
                       </span>
                     )}
+
                     {activity.location && (
                       <span>
                         {t.eventLocation}: {activity.location}

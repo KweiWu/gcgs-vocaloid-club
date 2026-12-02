@@ -1,11 +1,13 @@
 
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const instant = false;
 
 import {
+  getNotionBlockImageUrl,
   getPublishedArticleById,
   type NotionBlock,
   type NotionRichTextItem,
@@ -28,18 +30,21 @@ const copy = {
     author: "作者",
     published: "发布日期",
     notFound: "文章不存在或尚未发布。",
+    imageAlt: "文章插图",
   },
   en: {
     back: "Back to club articles",
     author: "Author",
     published: "Published",
     notFound: "This article does not exist or has not been published.",
+    imageAlt: "Article illustration",
   },
   ja: {
     back: "クラブの記事一覧に戻る",
     author: "作者",
     published: "公開日",
     notFound: "記事が存在しないか、まだ公開されていません。",
+    imageAlt: "記事の画像",
   },
 } as const;
 
@@ -191,6 +196,46 @@ function ArticleBlock({ block }: { block: NotionBlock }) {
           </code>
         </pre>
       );
+
+    case "image": {
+      const content = block.image;
+
+      if (!isRecord(content)) return null;
+
+      const imageUrl = getNotionBlockImageUrl(block);
+
+      if (!imageUrl) return null;
+
+      const caption = Array.isArray(content.caption)
+        ? content.caption
+            .filter(isRecord)
+            .map((item) =>
+              typeof item.plain_text === "string"
+                ? item.plain_text
+                : "",
+            )
+            .join("")
+        : "";
+
+      return (
+        <figure className="my-8">
+          <Image
+            src={imageUrl}
+            alt={caption || "Article illustration"}
+            width={1600}
+            height={1000}
+            unoptimized
+            className="h-auto w-full rounded-xl object-contain"
+          />
+
+          {caption && (
+            <figcaption className="mt-3 text-center text-sm leading-6 text-on-surface-variant">
+              {caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    }
 
     case "divider":
       return <hr className="my-8 border-outline-variant" />;
