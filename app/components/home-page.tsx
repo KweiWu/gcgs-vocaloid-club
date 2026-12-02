@@ -172,10 +172,10 @@ export function HomePage({ locale }: HomePageProps) {
       Icon: SlidersHorizontal,
     },
     {
-     label: "Club",
-     href: "#community",
-     Icon: Users,
-   },
+      label: "Club",
+      href: "#community",
+      Icon: Users,
+    },
   ];
 
   const themeModes = [
@@ -421,27 +421,6 @@ export function HomePage({ locale }: HomePageProps) {
               >
                 {t.hero.exploreEncyclopedia}
               </a>
-            </div>
-
-            <div className="mt-16 border-t border-[var(--md-sys-color-outline-variant)] pt-6 sm:mt-20">
-              <p className="text-xs font-bold tracking-[0.22em] text-[var(--md-sys-color-on-surface-variant)]">
-                GCGS VOCALOID CLUB
-              </p>
-
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <h2 className="md3-headline font-semibold tracking-tight">
-                    {t.hero.slogan}
-                  </h2>
-                  <p className="mt-2 max-w-xl text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
-                    {t.hero.subtitle}
-                  </p>
-                </div>
-
-                <span className="text-xs font-semibold tracking-widest text-[var(--md-sys-color-outline)]">
-                  EST. 2026
-                </span>
-              </div>
             </div>
           </div>
         </section>
