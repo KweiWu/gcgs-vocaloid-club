@@ -136,9 +136,9 @@ export function MusicDetailPage({
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-8 sm:px-8">
         <Link
           href={`/${locale}/music`}
-          className="mb-10 inline-flex items-center gap-2 rounded-full border border-[var(--md-sys-color-outline-variant)] px-4 py-2 text-sm text-[var(--md-sys-color-on-surface-variant)] transition hover:bg-[var(--md-sys-color-surface-container)]"
+          className="md3-state-layer md3-button mb-10 inline-flex min-h-10 items-center gap-2 border border-outline-variant px-4 text-sm font-medium text-on-surface-variant"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={16} aria-hidden="true" />
           {t.back}
         </Link>
 
@@ -158,50 +158,45 @@ export function MusicDetailPage({
               {t.eyebrow}
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-              {song.engines.map((engine, index) => (
+            <div className="mt-7 flex flex-wrap items-center gap-2">
+              {song.engines.map((engine) => (
                 <span
                   key={engine}
-                  className="inline-flex items-center gap-3 font-medium text-[var(--md-sys-color-primary)]"
+                  className="md3-label rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container"
                 >
-                  {index > 0 && (
-                    <span className="text-[var(--md-sys-color-outline)]">
-                      /
-                    </span>
-                  )}
                   {engine}
                 </span>
               ))}
             </div>
 
-            <h1 className="mt-5 break-words text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="md3-display mt-5 break-words font-semibold text-on-surface">
               {song.title}
             </h1>
 
             {song.aliases.length > 0 && (
-              <p className="mt-4 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
-                <span className="mr-2 font-medium text-[var(--md-sys-color-on-surface)]">
+              <p className="mt-4 text-sm leading-6 text-on-surface-variant">
+                <span className="mr-2 font-medium text-on-surface">
                   {t.aliases}
                 </span>
                 {song.aliases.join(" / ")}
               </p>
             )}
 
-            <p className="mt-7 text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
+            <p className="md3-body mt-7 text-on-surface-variant sm:text-lg">
               {song.description[locale]}
             </p>
 
             {/* External links */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               {song.official.url !== song.bilibili?.url && (
                 <a
                   href={song.official.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition hover:opacity-85"
+                  className="md3-state-layer md3-button inline-flex min-h-11 items-center gap-2 bg-primary px-5 text-sm font-semibold text-on-primary"
                 >
                   {t.official}
-                  <ExternalLink size={15} />
+                  <ExternalLink size={15} aria-hidden="true" />
                 </a>
               )}
 
@@ -210,10 +205,10 @@ export function MusicDetailPage({
                   href={song.bilibili.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
+                  className="md3-state-layer md3-button inline-flex min-h-11 items-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
                 >
                   {t.bilibili}
-                  <ExternalLink size={14} />
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               )}
 
@@ -222,10 +217,10 @@ export function MusicDetailPage({
                   href={song.moegirl.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition hover:text-[var(--md-sys-color-primary)]"
+                  className="md3-state-layer md3-button inline-flex min-h-11 items-center gap-2 border border-outline-variant px-5 text-sm font-medium text-on-surface-variant"
                 >
                   {t.reference}
-                  <ExternalLink size={14} />
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -280,15 +275,14 @@ export function MusicDetailPage({
         {/* Tags */}
         {song.tags.length > 0 && (
           <section className="mt-12">
-            <h2 className="mb-5 text-lg font-bold">{t.tags}</h2>
+            <h2 className="md3-title mb-5 text-on-surface">{t.tags}</h2>
 
-            <div className="flex flex-wrap gap-x-5 gap-y-3">
+            <div className="flex flex-wrap gap-2">
               {song.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-2 text-sm text-[var(--md-sys-color-on-surface-variant)]"
+                  className="md3-label rounded-full bg-surface-container-high px-3 py-1.5 text-on-surface-variant"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--md-sys-color-primary)]" />
                   {tag}
                 </span>
               ))}

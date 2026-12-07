@@ -1,6 +1,12 @@
-
 import Image from "next/image";
 import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarDays,
+  Headphones,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
 
 import type {
   ClubActivity,
@@ -198,12 +204,8 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-8 border-b border-outline-variant pb-5">
-      <h2 className="text-2xl font-semibold tracking-tight text-on-surface">
-        {title}
-      </h2>
-      <p className="mt-2 text-sm leading-6 text-on-surface-variant">
-        {description}
-      </p>
+      <h2 className="md3-headline font-semibold text-on-surface">{title}</h2>
+      <p className="md3-body mt-2 text-on-surface-variant">{description}</p>
     </div>
   );
 }
@@ -221,44 +223,49 @@ export default function ClubPage({
   return (
     <main className="min-h-screen bg-surface text-on-surface">
       <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-12 sm:px-8 lg:px-12">
+        {/* Open Hero */}
         <header className="max-w-4xl pb-16 pt-8 sm:pb-20">
           <p className="mb-6 text-xs font-semibold tracking-[0.22em] text-primary">
             {t.eyebrow}
           </p>
 
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="md3-display max-w-4xl font-semibold text-on-surface">
             {t.title}
           </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-on-surface-variant sm:text-lg">
+          <p className="md3-body mt-7 text-on-surface-variant sm:text-lg">
             {t.description}
           </p>
         </header>
 
+        {/* Club Quick Info (Open Grid) */}
         <section className="border-y border-outline-variant py-10">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <p className="text-sm text-on-surface-variant">
-                {t.schedule}
-              </p>
-              <p className="mt-2 text-lg font-medium">
+              <div className="flex items-center gap-2 text-on-surface-variant">
+                <CalendarDays size={16} aria-hidden="true" />
+                <p className="md3-label">{t.schedule}</p>
+              </div>
+              <p className="md3-title mt-2 text-on-surface">
                 {t.scheduleValue}
               </p>
             </div>
 
             <div>
-              <p className="text-sm text-on-surface-variant">
-                {t.location}
-              </p>
-              <p className="mt-2 text-lg font-medium">
+              <div className="flex items-center gap-2 text-on-surface-variant">
+                <MapPin size={16} aria-hidden="true" />
+                <p className="md3-label">{t.location}</p>
+              </div>
+              <p className="md3-title mt-2 text-on-surface">
                 {t.locationValue}
               </p>
             </div>
 
             <div>
-              <p className="text-sm text-on-surface-variant">
-                {t.about}
-              </p>
+              <div className="flex items-center gap-2 text-on-surface-variant">
+                <Sparkles size={16} aria-hidden="true" />
+                <p className="md3-label">{t.about}</p>
+              </div>
               <p className="mt-2 text-sm leading-7 text-on-surface-variant">
                 {introduction || t.comingSoon}
               </p>
@@ -266,6 +273,7 @@ export default function ClubPage({
           </div>
         </section>
 
+        {/* Articles */}
         <section className="pt-16">
           <SectionHeading
             title={t.articles}
@@ -280,7 +288,7 @@ export default function ClubPage({
                   className="flex flex-col gap-5 py-6 sm:flex-row sm:items-center"
                 >
                   {article.cover && (
-                    <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-surface-container sm:w-48">
+                    <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-2xl bg-surface-container sm:w-48">
                       <Image
                         src={article.cover}
                         alt={article.title || "Article cover"}
@@ -293,19 +301,21 @@ export default function ClubPage({
                   )}
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-on-surface-variant">
+                    <div className="flex flex-wrap items-center gap-2">
                       {article.category && (
-                        <span>{article.category}</span>
+                        <span className="md3-label rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container">
+                          {article.category}
+                        </span>
                       )}
 
                       {article.publishDate && (
-                        <span>
+                        <span className="text-xs text-on-surface-variant">
                           {formatDate(article.publishDate, locale)}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="mt-3 text-xl font-medium">
+                    <h3 className="md3-title mt-3 text-on-surface">
                       {article.title || t.untitled}
                     </h3>
 
@@ -324,10 +334,10 @@ export default function ClubPage({
 
                   <Link
                     href={`/${locale}/club/articles/${article.id}`}
-                    className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-primary hover:underline"
+                    className="md3-state-layer md3-button inline-flex min-h-10 shrink-0 items-center justify-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
                   >
                     {t.readArticle}
-                    <span aria-hidden="true">→</span>
+                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </article>
               ))}
@@ -339,6 +349,7 @@ export default function ClubPage({
           )}
         </section>
 
+        {/* Music Works */}
         <section className="pt-16">
           <SectionHeading
             title={t.music}
@@ -351,18 +362,25 @@ export default function ClubPage({
                 <article key={work.id} className="py-6">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-xs text-on-surface-variant">
-                        {work.workType}
-                        {work.releaseDate &&
-                          ` · ${formatDate(work.releaseDate, locale)}`}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {work.workType && (
+                          <span className="md3-label rounded-full bg-tertiary-container px-3 py-1 text-on-tertiary-container">
+                            {work.workType}
+                          </span>
+                        )}
+                        {work.releaseDate && (
+                          <span className="text-xs text-on-surface-variant">
+                            {formatDate(work.releaseDate, locale)}
+                          </span>
+                        )}
+                      </div>
 
-                      <h3 className="mt-2 text-xl font-medium">
+                      <h3 className="md3-title mt-2.5 text-on-surface">
                         {work.title || t.untitled}
                       </h3>
 
                       {work.vocal && (
-                        <p className="mt-2 text-sm text-on-surface-variant">
+                        <p className="mt-1.5 text-sm font-medium text-primary">
                           {work.vocal}
                         </p>
                       )}
@@ -373,9 +391,10 @@ export default function ClubPage({
                         href={work.listenUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-sm font-medium text-primary hover:underline"
+                        className="md3-state-layer md3-button inline-flex min-h-10 shrink-0 items-center justify-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
                       >
-                        {t.listen} →
+                        <Headphones size={16} aria-hidden="true" />
+                        {t.listen}
                       </a>
                     )}
                   </div>
@@ -409,6 +428,7 @@ export default function ClubPage({
           )}
         </section>
 
+        {/* Activities */}
         <section className="pt-16">
           <SectionHeading
             title={t.activities}
@@ -418,35 +438,40 @@ export default function ClubPage({
           {activities.length > 0 ? (
             <div className="divide-y divide-outline-variant">
               {activities.map((activity) => (
-                <article key={activity.id} className="py-6">
-                  <p className="text-xs text-on-surface-variant">
-                    {activity.date
-                      ? formatDate(activity.date, locale)
-                      : t.datePending}
-                  </p>
+                <article
+                  key={activity.id}
+                  className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0 flex-1">
+                    <span className="md3-label inline-flex rounded-full bg-surface-container-high px-3 py-1 text-on-surface-variant">
+                      {activity.date
+                        ? formatDate(activity.date, locale)
+                        : t.datePending}
+                    </span>
 
-                  <h3 className="mt-2 text-xl font-medium">
-                    {activity.title}
-                  </h3>
+                    <h3 className="md3-title mt-2.5 text-on-surface">
+                      {activity.title}
+                    </h3>
 
-                  {activity.summary && (
-                    <p className="mt-2 text-sm leading-7 text-on-surface-variant">
-                      {activity.summary}
-                    </p>
-                  )}
-
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-on-surface-variant">
-                    {activity.time && (
-                      <span>
-                        {t.eventTime}: {activity.time}
-                      </span>
+                    {activity.summary && (
+                      <p className="mt-2 max-w-2xl text-sm leading-7 text-on-surface-variant">
+                        {activity.summary}
+                      </p>
                     )}
 
-                    {activity.location && (
-                      <span>
-                        {t.eventLocation}: {activity.location}
-                      </span>
-                    )}
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-on-surface-variant">
+                      {activity.time && (
+                        <span>
+                          {t.eventTime}: {activity.time}
+                        </span>
+                      )}
+
+                      {activity.location && (
+                        <span>
+                          {t.eventLocation}: {activity.location}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   {activity.registrationUrl && (
@@ -454,9 +479,10 @@ export default function ClubPage({
                       href={activity.registrationUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+                      className="md3-state-layer md3-button inline-flex min-h-10 shrink-0 items-center justify-center gap-2 bg-primary px-5 text-sm font-semibold text-on-primary"
                     >
-                      {t.join} →
+                      {t.join}
+                      <ArrowRight size={16} aria-hidden="true" />
                     </a>
                   )}
                 </article>

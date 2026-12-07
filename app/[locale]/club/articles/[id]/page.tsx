@@ -291,20 +291,20 @@ export default async function ArticleDetailPage({
       <article className="mx-auto w-full max-w-4xl px-5 pb-24 pt-12 sm:px-8 lg:px-12">
         <Link
           href={`/${currentLocale}/club`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          className="md3-state-layer md3-button inline-flex min-h-10 items-center gap-2 border border-outline-variant px-4 text-sm font-medium text-on-surface-variant"
         >
           <span aria-hidden="true">←</span>
           {t.back}
         </Link>
 
-        <header className="mb-12 mt-14 border-b border-outline-variant pb-10">
+        <header className="mb-12 mt-12 border-b border-outline-variant pb-10">
           {article.category && (
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            <span className="md3-label mb-5 inline-flex rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container">
               {article.category}
-            </p>
+            </span>
           )}
 
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="md3-headline font-semibold text-on-surface sm:text-5xl">
             {article.title}
           </h1>
 
@@ -338,7 +338,7 @@ export default async function ArticleDetailPage({
         <footer className="mt-16 border-t border-outline-variant pt-8">
           <Link
             href={`/${currentLocale}/club`}
-            className="text-sm font-medium text-primary hover:underline"
+            className="md3-state-layer md3-button inline-flex min-h-10 items-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
           >
             ← {t.back}
           </Link>

@@ -9,7 +9,9 @@ import {
   Compass,
   Home,
   Mic2,
+  Music2,
   SlidersHorizontal,
+  Sparkles,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -206,34 +208,30 @@ export function HomePage({ locale }: HomePageProps) {
 
   const exploreItems = [
     {
-      icon: "🎵",
+      Icon: Music2,
       title: t.discover.music,
       description: t.discover.musicDescription,
-      color: "var(--gcgs-accent-pink)",
       id: "music",
       number: "01",
     },
     {
-      icon: "🎤",
+      Icon: Mic2,
       title: t.discover.encyclopedia,
       description: t.discover.encyclopediaDescription,
-      color: "var(--gcgs-accent-blue)",
       id: "encyclopedia",
       number: "02",
     },
     {
-      icon: "🎼",
+      Icon: BookOpen,
       title: t.discover.theory,
       description: t.discover.theoryDescription,
-      color: "var(--gcgs-accent-purple)",
       id: "music-theory",
       number: "03",
     },
     {
-      icon: "🌸",
+      Icon: Sparkles,
       title: t.discover.community,
       description: t.community.description,
-      color: "var(--gcgs-accent-yellow)",
       id: "community",
       number: "04",
     },
@@ -243,37 +241,33 @@ export function HomePage({ locale }: HomePageProps) {
     {
       id: "music",
       number: "01",
-      icon: "🎵",
+      Icon: Music2,
       title: t.discover.music,
       description: t.discover.musicDescription,
-      color: "var(--gcgs-accent-pink)",
       labels: sectionLabels.music,
     },
     {
       id: "encyclopedia",
       number: "02",
-      icon: "🎤",
+      Icon: Mic2,
       title: t.discover.encyclopedia,
       description: t.discover.encyclopediaDescription,
-      color: "var(--gcgs-accent-blue)",
       labels: sectionLabels.encyclopedia,
     },
     {
       id: "music-theory",
       number: "03",
-      icon: "🎼",
+      Icon: BookOpen,
       title: t.discover.theory,
       description: t.discover.theoryDescription,
-      color: "var(--gcgs-accent-purple)",
       labels: sectionLabels.theory,
     },
     {
       id: "community",
       number: "04",
-      icon: "🌸",
+      Icon: Sparkles,
       title: t.community.title,
       description: t.community.description,
-      color: "var(--gcgs-accent-yellow)",
       labels: sectionLabels.community,
     },
   ];
@@ -445,438 +439,267 @@ export function HomePage({ locale }: HomePageProps) {
           </div>
         </section>
 
-        {/* Discover */}
+        {/* Discover (Open cardless list) */}
         <section
           id="discover"
           aria-labelledby="discover-heading"
-          className="scroll-mt-24 bg-[var(--md-sys-color-surface-container-low)] py-16 sm:py-20"
+          className="scroll-mt-24 border-y border-outline-variant py-16 sm:py-20"
         >
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div className="mb-12 grid gap-5 lg:grid-cols-[1fr_0.7fr] lg:items-end">
+            <div className="mb-10 grid gap-5 lg:grid-cols-[1fr_0.7fr] lg:items-end">
               <div>
-                <p className="text-sm font-semibold tracking-wide text-[var(--md-sys-color-primary)]">
+                <p className="text-xs font-semibold tracking-[0.18em] text-primary">
                   {t.discover.eyebrow}
                 </p>
 
                 <h2
                   id="discover-heading"
-                  className="md3-headline mt-3 max-w-2xl font-semibold tracking-tight"
+                  className="md3-headline mt-3 max-w-2xl font-semibold text-on-surface"
                 >
                   {t.discover.title}
                 </h2>
               </div>
 
-              <p className="md3-body max-w-xl text-base leading-7 text-[var(--md-sys-color-on-surface-variant)] lg:justify-self-end">
+              <p className="md3-body text-on-surface-variant lg:justify-self-end">
                 {t.discover.description}
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
-              {exploreItems.map((item) => (
-                <a
-                  key={item.id}
-                  href={
-                    item.id === "community"
-                      ? `/${locale}/club`
-                      : `#${item.id}`
-                  }
-                  className="md3-state-layer group relative isolate flex min-h-[260px] flex-col overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] p-7 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--md-sys-color-primary)] sm:min-h-[300px] sm:p-9"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-8 -right-2 select-none text-[10rem] leading-none opacity-[0.055] transition-all duration-500 group-hover:rotate-6 group-hover:scale-[1.03] group-hover:opacity-[0.12] sm:text-[12rem]"
-                  >
-                    {item.icon}
-                  </div>
+            <div className="divide-y divide-outline-variant border-t border-outline-variant">
+              {exploreItems.map((item) => {
+                const Icon = item.Icon;
+                const href =
+                  item.id === "community" ? `/${locale}/club` : `#${item.id}`;
 
-                  <div className="relative flex items-start justify-between">
-                    <div
-                      className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-xl border border-white/30 text-4xl transition-transform duration-300 group-hover:scale-[1.03]"
-                      style={{
-                        backgroundColor:
-                          "var(--md-sys-color-secondary-container)",
-                        color:
-                          "var(--md-sys-color-on-secondary-container)",
-                      }}
-                    >
-                      {item.icon}
+                return (
+                  <div
+                    key={item.id}
+                    className="group flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center sm:gap-6">
+                      <span className="md3-label shrink-0 rounded-full bg-surface-container-high px-3 py-1 tabular-nums text-on-surface-variant">
+                        {item.number}
+                      </span>
+
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
+                        <Icon size={20} aria-hidden="true" />
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <h3 className="md3-title text-on-surface">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 max-w-2xl text-sm leading-6 text-on-surface-variant">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
 
-                    <span
-                      className="rounded-full border px-3 py-1.5 text-xs font-bold tracking-[0.18em]"
-                      style={{
-                        borderColor:
-                          "var(--md-sys-color-outline-variant)",
-                        color:
-                          "var(--md-sys-color-on-surface-variant)",
-                      }}
+                    <Link
+                      href={href}
+                      className="md3-state-layer md3-button inline-flex min-h-10 shrink-0 items-center justify-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
                     >
-                      {item.number}
-                    </span>
-                  </div>
-
-                  <div className="relative mt-8">
-                    <p
-                      className="mb-2 text-[10px] font-bold tracking-[0.24em] sm:text-xs"
-                      style={{ color: item.color }}
-                    >
-                      GCGS · EXPLORE
-                    </p>
-
-                    <h3 className="md3-title text-2xl transition-colors duration-200 group-hover:text-[var(--md-sys-color-primary)] sm:text-3xl">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-3 max-w-md text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)] sm:text-base">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="relative mt-auto flex items-center justify-between pt-8">
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[var(--md-sys-color-primary)]">
                       {t.common.explore}
-                      <span
-                        aria-hidden="true"
-                        className="h-px w-6 origin-left transition-transform duration-300 group-hover:scale-x-150"
-                        style={{ backgroundColor: item.color }}
-                      />
-                    </span>
-
-                    <span
-                      className="flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 group-hover:translate-x-1"
-                      style={{
-                        backgroundColor:
-                          "var(--md-sys-color-secondary-container)",
-                        color: "var(--md-sys-color-on-surface)",
-                      }}
-                    >
-                      <ArrowRight size={19} aria-hidden="true" />
-                    </span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
                   </div>
-
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-                    style={{ backgroundColor: item.color }}
-                  />
-                </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* Four main modules */}
-        {contentSections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            aria-labelledby={`${section.id}-heading`}
-            className="scroll-mt-24 border-b border-[var(--md-sys-color-outline-variant)] py-16 sm:py-20"
-          >
-            <div className="mx-auto max-w-7xl px-5 lg:px-8">
-              <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-                <div>
-                  <p className="text-sm font-bold tracking-widest text-[var(--md-sys-color-primary)]">
-                    DISCOVER · {section.number}
-                  </p>
+        {/* Four main modules (Open cardless layout) */}
+        {contentSections.map((section) => {
+          const SectionIcon = section.Icon;
 
-                  <div
-                    aria-hidden="true"
-                    className="mt-6 flex h-16 w-16 items-center justify-center rounded-2xl text-4xl"
-                    style={{
-                      backgroundColor:
-                        "var(--md-sys-color-tertiary-container)",
-                      color:
-                        "var(--md-sys-color-on-tertiary-container)",
-                    }}
-                  >
-                    {section.icon}
-                  </div>
+          return (
+            <section
+              key={section.id}
+              id={section.id}
+              aria-labelledby={`${section.id}-heading`}
+              className="scroll-mt-24 border-b border-outline-variant py-16 sm:py-20"
+            >
+              <div className="mx-auto max-w-7xl px-5 lg:px-8">
+                <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <span className="md3-label rounded-full bg-primary-container px-3 py-1 text-on-primary-container">
+                        DISCOVER · {section.number}
+                      </span>
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-tertiary-container text-on-tertiary-container">
+                        <SectionIcon size={16} aria-hidden="true" />
+                      </span>
+                    </div>
 
-                  <h2
-                    id={`${section.id}-heading`}
-                    className="md3-headline mt-7 font-semibold tracking-tight"
-                  >
-                    {section.title}
-                  </h2>
+                    <h2
+                      id={`${section.id}-heading`}
+                      className="md3-headline mt-6 font-semibold text-on-surface"
+                    >
+                      {section.title}
+                    </h2>
 
-                  <p className="md3-body mt-5 max-w-xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)]">
-                    {section.description}
-                  </p>
+                    <p className="md3-body mt-4 text-on-surface-variant">
+                      {section.description}
+                    </p>
 
-                  {section.id === "encyclopedia" ||
-                  section.id === "music-theory" ||
-                  section.id === "community" ? (
                     <Link
                       href={
                         section.id === "encyclopedia"
                           ? `/${locale}/encyclopedia`
                           : section.id === "music-theory"
                             ? `/${locale}/music-theory`
-                            : `/${locale}/club`
+                            : section.id === "community"
+                              ? `/${locale}/club`
+                              : `/${locale}/music`
                       }
-                      className="mt-7 md3-state-layer inline-flex items-center gap-3 rounded-full bg-[var(--md-sys-color-secondary-container)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-secondary-container)] transition-all hover:gap-4"
+                      className="md3-state-layer md3-button mt-7 inline-flex min-h-11 items-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
                     >
                       {t.common.learnMore}
                       <ArrowRight size={16} aria-hidden="true" />
                     </Link>
-                  ) : (
-                    <Link
-                      href={`/${locale}/music`}
-                      className="mt-7 md3-state-layer inline-flex items-center gap-3 rounded-full bg-[var(--md-sys-color-secondary-container)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-secondary-container)] transition-all hover:gap-4"
-                    >
-                      {t.common.learnMore}
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
+                  </div>
 
-                {section.id === "encyclopedia" ? (
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-                    {featuredSingers.map((singer, index) => {
-                      const theme = getSingerTheme(singer.themeId);
+                  {section.id === "encyclopedia" ? (
+                    <div className="divide-y divide-outline-variant border-y border-outline-variant">
+                      {featuredSingers.map((singer, index) => {
+                        const theme = getSingerTheme(singer.themeId);
 
-                      return (
+                        return (
+                          <Link
+                            key={singer.id}
+                            href={`/${locale}/encyclopedia/${singer.id}`}
+                            className="md3-state-layer group flex items-center gap-4 px-2 py-5 sm:gap-5"
+                          >
+                            <div
+                              className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-surface-container-low sm:h-24 sm:w-24"
+                              style={{
+                                backgroundImage: `radial-gradient(circle at 50% 45%, ${theme.seed}22 0%, transparent 70%)`,
+                              }}
+                            >
+                              <SingerArtwork
+                                singerId={singer.id}
+                                alt={singer.names[locale]}
+                                className="relative h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
+                                sizes="96px"
+                              />
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="md3-label rounded-full bg-surface-container-high px-2.5 py-0.5 tabular-nums text-on-surface-variant">
+                                  {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <span className="md3-label inline-flex items-center gap-1.5 rounded-full bg-secondary-container px-2.5 py-0.5 text-on-secondary-container">
+                                  <span
+                                    className="h-1.5 w-1.5 rounded-full"
+                                    style={{ backgroundColor: theme.seed }}
+                                    aria-hidden="true"
+                                  />
+                                  {singer.category[locale]}
+                                </span>
+                              </div>
+
+                              <h3 className="md3-title mt-2 truncate text-on-surface">
+                                {singer.names[locale]}
+                              </h3>
+                              <p className="truncate text-xs tracking-wider text-on-surface-variant">
+                                {singer.romanizedName}
+                              </p>
+                            </div>
+
+                            <ArrowRight
+                              size={18}
+                              aria-hidden="true"
+                              className="shrink-0 text-on-surface-variant transition-transform group-hover:translate-x-1 group-hover:text-primary"
+                            />
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  ) : section.id === "music" ? (
+                    <div className="divide-y divide-outline-variant border-y border-outline-variant">
+                      {featuredSongs.map((song, index) => (
                         <Link
-                          key={singer.id}
-                          href={`/${locale}/encyclopedia/${singer.id}`}
-                          className="md3-state-layer group relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] p-4 transition-colors duration-200 sm:min-h-[290px] sm:p-5"
-                          style={{
-                            backgroundColor:
-                              "var(--md-sys-color-surface-container-low)",
-                          }}
+                          key={song.id}
+                          href={`/${locale}/music/${song.id}`}
+                          className="md3-state-layer group flex flex-col gap-4 px-2 py-5 sm:flex-row sm:items-center"
                         >
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-25 blur-3xl transition-opacity group-hover:opacity-50"
-                            style={{ backgroundColor: theme.seed }}
-                          />
-
-                          <div className="relative z-10 flex items-center justify-between">
-                            <span className="text-xs font-bold tracking-widest text-[var(--md-sys-color-outline)]">
-                              {String(index + 1).padStart(2, "0")}
-                            </span>
-
-                            <span
-                              className="h-2.5 w-2.5 rounded-full"
-                              style={{ backgroundColor: theme.seed }}
+                          <div className="relative w-full shrink-0 overflow-hidden rounded-2xl bg-surface-container sm:w-40">
+                            <SongArtwork
+                              src={song.cover}
+                              alt={`${song.title} cover`}
+                              className="aspect-video w-full transition-transform duration-300 group-hover:scale-[1.03]"
                             />
                           </div>
 
-                          <div className="relative z-10 mt-2 flex h-40 items-end justify-center sm:h-48">
-                            <SingerArtwork
-                              singerId={singer.id}
-                              alt={singer.names[locale]}
-                              className="relative h-full w-full transition-transform duration-500 group-hover:scale-105"
-                              sizes="(max-width: 640px) 42vw, (max-width: 1024px) 25vw, 220px"
-                            />
-                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="md3-label rounded-full bg-surface-container-high px-2.5 py-0.5 tabular-nums text-on-surface-variant">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <span className="md3-label rounded-full bg-secondary-container px-2.5 py-0.5 text-on-secondary-container">
+                                {song.engines.join(" / ")}
+                              </span>
+                              <span className="inline-flex items-center gap-1 text-xs text-on-surface-variant">
+                                <CalendarDays size={12} aria-hidden="true" />
+                                {song.releaseDate}
+                              </span>
+                            </div>
 
-                          <div className="relative z-10 mt-3">
-                            <p className="truncate text-[10px] font-bold tracking-wider text-[var(--md-sys-color-on-surface-variant)] sm:text-xs">
-                              {singer.romanizedName}
-                            </p>
-
-                            <h3 className="mt-1 truncate text-lg font-semibold tracking-tight sm:text-xl">
-                              {singer.names[locale]}
+                            <h3 className="md3-title mt-2 truncate text-on-surface group-hover:text-primary">
+                              {song.title}
                             </h3>
 
-                            <p
-                              className="mt-1 text-xs font-semibold"
-                              style={{ color: theme.seed }}
-                            >
-                              {singer.category[locale]}
+                            <p className="mt-1 truncate text-xs text-on-surface-variant">
+                              {song.creators.join(" / ")}
                             </p>
                           </div>
 
-                          <div className="relative z-10 mt-auto flex items-center justify-end pt-3">
-                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] transition-transform group-hover:translate-x-1">
-                              <ArrowRight
-                                size={16}
-                                aria-hidden="true"
-                              />
-                            </span>
-                          </div>
+                          <ArrowRight
+                            size={18}
+                            aria-hidden="true"
+                            className="hidden shrink-0 text-on-surface-variant transition-transform group-hover:translate-x-1 group-hover:text-primary sm:block"
+                          />
                         </Link>
-                      );
-                    })}
-                  </div>
-                ) : section.id === "music" ? (
-                  <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                    {featuredSongs.map((song, index) => (
-                      <Link
-                        key={song.id}
-                        href={`/${locale}/music/${song.id}`}
-                        className="md3-state-layer group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] transition-colors duration-200 hover:border-[var(--md-sys-color-primary)]"
-                      >
-                        <div className="relative overflow-hidden">
-                          <SongArtwork
-                            src={song.cover}
-                            alt={`${song.title} cover`}
-                            className="aspect-[16/9] w-full transition-transform duration-300 group-hover:scale-[1.02]"
-                          />
-
-                          <span className="absolute left-3 top-3 rounded-full bg-[var(--md-sys-color-surface)]/90 px-3 py-1.5 text-[10px] font-bold tracking-widest text-[var(--md-sys-color-on-surface)] backdrop-blur-sm">
-                            MUSIC · {String(index + 1).padStart(2, "0")}
-                          </span>
-                        </div>
-
-                        <div className="flex flex-1 flex-col p-5">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--md-sys-color-primary)]">
-                            {song.engines.join(" / ")}
-                            <span className="text-[var(--md-sys-color-outline)]">
-                              ·
-                            </span>
-                            {song.language === "ja"
-                              ? locale === "zh-CN"
-                                ? "日语"
-                                : locale === "ja"
-                                  ? "日本語"
-                                  : "Japanese"
-                              : song.language === "zh"
-                                ? locale === "zh-CN"
-                                  ? "中文"
-                                  : locale === "ja"
-                                    ? "中国語"
-                                    : "Chinese"
-                                : song.language === "en"
-                                  ? locale === "zh-CN"
-                                    ? "英语"
-                                    : locale === "ja"
-                                      ? "英語"
-                                      : "English"
-                                  : locale === "zh-CN"
-                                    ? "其他"
-                                    : locale === "ja"
-                                      ? "その他"
-                                      : "Other"}
-                          </div>
-
-                          <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight transition-colors group-hover:text-[var(--md-sys-color-primary)]">
-                            {song.title}
-                          </h3>
-
-                          <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
-                            {song.description[locale]}
-                          </p>
-
-                          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--md-sys-color-outline-variant)] pt-4 mt-5">
-                            <span className="min-w-0 truncate text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                              {song.creators.join(" / ")}
-                            </span>
-
-                            <span className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[var(--md-sys-color-primary)]">
-                              <CalendarDays
-                                size={13}
-                                aria-hidden="true"
-                              />
-                              {song.releaseDate}
-                            </span>
-                          </div>
-
-                          <div className="mt-4 flex items-center justify-end">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] transition-transform group-hover:translate-x-1">
-                              <ArrowRight
-                                size={17}
-                                aria-hidden="true"
-                              />
-                            </span>
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                ) : section.id === "music-theory" ? (
-                  <div className="grid grid-cols-2 gap-4 sm:gap-5">
-                    {section.labels.map((label, index) => (
-                      <Link
-                        key={label}
-                        href={`/${locale}/music-theory`}
-                        className="md3-state-layer group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] p-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--md-sys-color-primary)] sm:min-h-52 sm:p-7"
-                      >
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -right-3 -top-8 select-none font-serif text-8xl opacity-[0.07] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-[1.03]"
-                          style={{ color: section.color }}
+                      ))}
+                    </div>
+                  ) : section.id === "music-theory" ||
+                    section.id === "community" ? (
+                    <div className="divide-y divide-outline-variant border-y border-outline-variant">
+                      {section.labels.map((label, index) => (
+                        <Link
+                          key={label}
+                          href={
+                            section.id === "music-theory"
+                              ? `/${locale}/music-theory`
+                              : `/${locale}/club`
+                          }
+                          className="md3-state-layer group flex items-center justify-between gap-4 px-2 py-5"
                         >
-                          {["𝄞", "♫", "♬", "♩"][index]}
-                        </div>
-
-                        <div className="relative flex items-center justify-between">
-                          <span
-                            className="text-3xl font-semibold tracking-tight"
-                            style={{ color: section.color }}
-                          >
-                            0{index + 1}
-                          </span>
-                          <span
-                            className="h-2 w-2 rounded-full"
-                            style={{ backgroundColor: section.color }}
-                          />
-                        </div>
-
-                        <div className="relative mt-8">
-                          <h3 className="text-base font-bold leading-snug sm:text-xl">
-                            {label}
-                          </h3>
-                          <div
-                            className="mt-4 h-1 w-9 rounded-full transition-all duration-300 group-hover:w-16"
-                            style={{ backgroundColor: section.color }}
-                          />
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                ) : section.id === "community" ? (
-                  <div className="grid grid-cols-2 gap-4 sm:gap-5">
-                    {section.labels.map((label, index) => (
-                      <Link
-                        key={label}
-                        href={`/${locale}/club`}
-                        className="md3-state-layer group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-lowest)] p-5 transition-colors duration-200 sm:min-h-52 sm:p-7"
-                      >
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -right-5 -top-7 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
-                          style={{ backgroundColor: section.color }}
-                        />
-
-                        <div className="relative flex items-center justify-between">
-                          <span
-                            className="text-3xl font-bold"
-                            style={{ color: section.color }}
-                          >
-                            0{index + 1}
-                          </span>
-                          <span className="text-2xl opacity-70">
-                            {["✦", "◈", "♫", "✿"][index]}
-                          </span>
-                        </div>
-
-                        <div className="relative mt-8">
-                          <h3 className="text-base font-bold leading-snug sm:text-xl">
-                            {label}
-                          </h3>
-
-                          <div className="mt-4 flex items-center justify-between">
-                            <span className="text-[10px] font-bold tracking-widest text-[var(--md-sys-color-on-surface-variant)]">
-                              GCGS CLUB
+                          <div className="flex items-center gap-4">
+                            <span className="md3-label rounded-full bg-surface-container-high px-3 py-1 tabular-nums text-on-surface-variant">
+                              0{index + 1}
                             </span>
-                            <ArrowRight
-                              size={17}
-                              className="transition-transform duration-300 group-hover:translate-x-1"
-                              aria-hidden="true"
-                            />
+                            <h3 className="md3-title text-on-surface group-hover:text-primary">
+                              {label}
+                            </h3>
                           </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
+
+                          <ArrowRight
+                            size={18}
+                            aria-hidden="true"
+                            className="shrink-0 text-on-surface-variant transition-transform group-hover:translate-x-1 group-hover:text-primary"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          </section>
-        ))}
+            </section>
+          );
+        })}
 
         {/* Favorite Singer / Theme */}
         <section

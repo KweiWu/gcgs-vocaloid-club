@@ -225,35 +225,35 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
           </div>
 
           <div className="mt-7 max-w-4xl">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="md3-display font-semibold text-on-surface">
               {t.title}
             </h1>
 
-            <p className="mt-4 text-lg font-semibold sm:text-xl">
+            <p className="md3-title mt-4 text-on-surface">
               {t.subtitle}
             </p>
 
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-base">
+            <p className="md3-body mt-5 text-on-surface-variant sm:text-base">
               {t.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#curriculum"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-3 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition-opacity hover:opacity-90"
+                className="md3-state-layer md3-button inline-flex min-h-11 items-center gap-2 bg-primary px-5 text-sm font-semibold text-on-primary"
               >
-                <GraduationCap size={18} />
+                <GraduationCap size={18} aria-hidden="true" />
                 {t.startLearning}
-                <ArrowRight size={17} />
+                <ArrowRight size={17} aria-hidden="true" />
               </a>
 
               <Link
                 href={`/${locale}/music-theory/glossary`}
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--md-sys-color-on-surface-variant)] transition-colors hover:text-[var(--md-sys-color-primary)]"
+                className="md3-state-layer md3-button inline-flex min-h-11 items-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
               >
-                <Library size={18} />
+                <Library size={18} aria-hidden="true" />
                 {t.glossary}
-                <ArrowRight size={15} />
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -341,23 +341,21 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
 
         {/* Curriculum */}
         <section className="mt-14">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--md-sys-color-primary)]">
-                {t.eyebrow}
-              </p>
-              <h2 className="text-2xl font-bold sm:text-3xl">
-                {t.curriculum}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-[var(--md-sys-color-on-surface-variant)]">
-                {t.curriculumDescription}
-              </p>
-            </div>
+          <div className="mb-4 border-b border-outline-variant pb-5">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+              {t.eyebrow}
+            </p>
+            <h2 className="md3-headline font-semibold text-on-surface">
+              {t.curriculum}
+            </h2>
+            <p className="md3-body mt-2 text-on-surface-variant">
+              {t.curriculumDescription}
+            </p>
           </div>
 
           <div
             id="curriculum"
-            className="grid scroll-mt-8 gap-5 md:grid-cols-2 xl:grid-cols-3"
+            className="scroll-mt-8 divide-y divide-outline-variant"
           >
             {courseStages.map((stage) => {
               const completedInStage = stage.lessons.filter((lesson) =>
@@ -400,10 +398,10 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
 
                   <Link
                     href={`/${locale}/music-theory/${recentLesson.stage.id}/${recentLesson.lesson.id}`}
-                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition-opacity hover:opacity-90"
+                    className="md3-state-layer md3-button mt-5 inline-flex min-h-11 items-center gap-2 bg-primary px-5 text-sm font-semibold text-on-primary"
                   >
                     {t.continueButton}
-                    <ArrowRight size={17} />
+                    <ArrowRight size={17} aria-hidden="true" />
                   </Link>
                 </div>
               ) : (
@@ -415,10 +413,10 @@ export function TheoryHomePage({ locale }: TheoryHomePageProps) {
                   {firstLesson && (
                     <Link
                       href={`/${locale}/music-theory/${firstStage.id}/${firstLesson.id}`}
-                      className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--md-sys-color-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--md-sys-color-on-primary)] transition-opacity hover:opacity-90"
+                      className="md3-state-layer md3-button mt-5 inline-flex min-h-11 items-center gap-2 bg-primary px-5 text-sm font-semibold text-on-primary"
                     >
                       {t.explore}
-                      <ArrowRight size={17} />
+                      <ArrowRight size={17} aria-hidden="true" />
                     </Link>
                   )}
                 </div>

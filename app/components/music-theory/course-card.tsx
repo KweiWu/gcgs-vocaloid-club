@@ -37,15 +37,6 @@ const labels = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
-const stageAccents = [
-  "var(--md-sys-color-primary)",
-  "var(--md-sys-color-secondary)",
-  "var(--md-sys-color-tertiary)",
-  "var(--md-sys-color-primary)",
-  "var(--md-sys-color-secondary)",
-  "var(--md-sys-color-tertiary)",
-];
-
 export function CourseCard({
   stage,
   locale,
@@ -65,124 +56,68 @@ export function CourseCard({
   const isComplete = total > 0 && completed >= total;
 
   return (
-    <article
-      className="group flex h-full flex-col overflow-hidden rounded-[28px] border p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6"
-      style={{
-        background: "var(--md-sys-color-surface-container)",
-        borderColor: "var(--md-sys-color-outline-variant)",
-      }}
-    >
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <span
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold"
-          style={{
-            color: "var(--md-sys-color-on-secondary-container)",
-            background: "var(--md-sys-color-secondary-container)",
-          }}
-        >
-          {t.stage} {String(stage.order).padStart(2, "0")}
-        </span>
-
-        {isComplete ? (
-          <span
-            className="flex items-center gap-1.5 text-xs font-semibold"
-            style={{ color: "var(--md-sys-color-primary)" }}
-          >
-            <CheckCircle2 size={15} />
-            {t.completed}
+    <article className="flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="md3-label rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container">
+            {t.stage} {String(stage.order).padStart(2, "0")}
           </span>
-        ) : (
-          <span
-            className="text-xs font-medium"
-            style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-          >
-            {percentage}%
-          </span>
-        )}
-      </div>
 
-      <div className="mb-4 flex items-start gap-3">
-        <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
-          style={{
-            color: "var(--md-sys-color-on-primary-container)",
-            background: "var(--md-sys-color-primary-container)",
-          }}
-          aria-hidden="true"
-        >
-          <BookOpen size={23} strokeWidth={1.8} />
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <h2
-            className="text-lg font-semibold leading-snug"
-            style={{ color: "var(--md-sys-color-on-surface)" }}
-          >
-            {stage.title[locale]}
-          </h2>
-          <p
-            className="mt-1 text-xs"
-            style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-          >
+          <span className="md3-label inline-flex items-center gap-1 rounded-full bg-surface-container-high px-3 py-1 text-on-surface-variant">
+            <BookOpen size={12} aria-hidden="true" />
             {total} {t.lessons}
-          </p>
+          </span>
+
+          <span className="md3-label inline-flex items-center gap-1 rounded-full bg-surface-container-high px-3 py-1 text-on-surface-variant">
+            <Clock3 size={12} aria-hidden="true" />
+            {estimatedMinutes} {t.minutes}
+          </span>
+
+          {isComplete ? (
+            <span className="md3-label inline-flex items-center gap-1 rounded-full bg-primary-container px-3 py-1 text-on-primary-container">
+              <CheckCircle2 size={12} aria-hidden="true" />
+              {t.completed}
+            </span>
+          ) : (
+            <span className="text-xs font-medium text-on-surface-variant">
+              {completed}/{total} ({percentage}%)
+            </span>
+          )}
         </div>
-      </div>
 
-      <p
-        className="mb-6 flex-1 text-sm leading-7"
-        style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-      >
-        {stage.description[locale]}
-      </p>
+        <h3 className="md3-title mt-3 text-on-surface">
+          {stage.title[locale]}
+        </h3>
 
-      <div className="mb-4 flex items-center justify-between text-xs">
-        <span
-          className="flex items-center gap-1.5"
-          style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-        >
-          <Clock3 size={14} />
-          {estimatedMinutes} {t.minutes}
-        </span>
-        <span
-          className="font-medium"
-          style={{ color: "var(--md-sys-color-on-surface)" }}
-        >
-          {completed}/{total} {t.completed}
-        </span>
-      </div>
+        <p className="mt-2 max-w-2xl text-sm leading-7 text-on-surface-variant">
+          {stage.description[locale]}
+        </p>
 
-      <div
-        className="mb-5 h-2 overflow-hidden rounded-full"
-        style={{ background: "var(--md-sys-color-surface-container-highest)" }}
-        role="progressbar"
-        aria-label={`${stage.title[locale]} ${percentage}%`}
-        aria-valuenow={percentage}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
         <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{
-            width: `${percentage}%`,
-            background: stageAccents[(stage.order - 1) % stageAccents.length],
-          }}
-        />
+          className="mt-4 h-1.5 max-w-md overflow-hidden rounded-full bg-surface-container-highest"
+          role="progressbar"
+          aria-label={`${stage.title[locale]} ${percentage}%`}
+          aria-valuenow={percentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className="h-full rounded-full bg-primary transition-all duration-500"
+            style={{ width: `${percentage}%` }}
+          />
+        </div>
       </div>
 
       <Link
         href={`/${locale}/music-theory/${stage.id}`}
-        className="inline-flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-sm font-semibold transition-colors"
-        style={{
-          color: "var(--md-sys-color-on-primary)",
-          background: "var(--md-sys-color-primary)",
-        }}
+        className={`md3-state-layer md3-button inline-flex min-h-10 shrink-0 items-center justify-center gap-2 px-5 text-sm font-semibold ${
+          completed > 0
+            ? "bg-primary text-on-primary"
+            : "bg-secondary-container text-on-secondary-container"
+        }`}
       >
         <span>{completed > 0 ? t.continue : t.start}</span>
-        <ArrowRight
-          size={17}
-          className="transition-transform group-hover:translate-x-1"
-        />
+        <ArrowRight size={16} aria-hidden="true" />
       </Link>
     </article>
   );

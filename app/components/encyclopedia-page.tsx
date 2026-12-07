@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -65,174 +64,136 @@ export function EncyclopediaPage({ locale }: Props) {
   const t = copy[locale];
 
   return (
-    <main className="min-h-screen bg-[var(--md-sys-color-background)] text-[var(--md-sys-color-on-background)]">
-      <div className="mx-auto max-w-7xl px-4 pb-20 pt-5 sm:px-6 sm:pt-8 lg:px-10">
+    <main className="min-h-screen bg-surface text-on-surface">
+      <div className="mx-auto max-w-6xl px-5 pb-24 pt-8 sm:px-8 lg:px-12">
         {/* 返回入口 */}
         <Link
           href={`/${locale}`}
-          className="group inline-flex min-h-10 items-center gap-2 rounded-full px-3 pr-4 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] transition-colors hover:bg-[var(--md-sys-color-secondary-container)] hover:text-[var(--md-sys-color-on-secondary-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-sys-color-primary)]"
+          className="md3-state-layer md3-button inline-flex min-h-10 items-center gap-2 border border-outline-variant px-4 text-sm font-medium text-on-surface-variant"
         >
-          <ArrowLeft
-            size={18}
-            aria-hidden="true"
-            className="transition-transform group-hover:-translate-x-0.5"
-          />
+          <ArrowLeft size={16} aria-hidden="true" />
           {t.back}
         </Link>
 
         {/* 开放式页面标题 */}
-        <header className="relative isolate mt-12 overflow-hidden py-8 sm:mt-16 sm:py-12 lg:py-16">
+        <header className="max-w-4xl pb-14 pt-10 sm:pb-16">
+          <p className="mb-6 text-xs font-semibold tracking-[0.22em] text-primary">
+            {t.eyebrow}
+          </p>
 
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 text-xs font-bold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
-              <span className="h-px w-8 bg-[var(--md-sys-color-primary)]" />
-              {t.eyebrow}
-            </div>
+          <h1 className="md3-display max-w-4xl font-semibold text-on-surface">
+            {t.title}
+          </h1>
 
-            <h1 className="mt-7 text-4xl font-bold tracking-tight text-[var(--md-sys-color-on-background)] sm:text-5xl lg:text-6xl">
-              {t.title}
-            </h1>
+          <p className="md3-body mt-7 text-on-surface-variant sm:text-lg">
+            {t.description}
+          </p>
 
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[var(--md-sys-color-on-surface-variant)] sm:text-lg">
-              {t.description}
-            </p>
-
-            <div className="mt-8 flex items-center gap-3 text-sm text-[var(--md-sys-color-on-surface-variant)]">
-              <BookOpen
-                size={18}
-                className="text-[var(--md-sys-color-primary)]"
-                aria-hidden="true"
-              />
-              <span className="text-2xl font-bold tabular-nums text-[var(--md-sys-color-on-background)]">
-                {singers.length}
-              </span>
-              <span>{t.count}</span>
-            </div>
+          <div className="mt-8 flex items-center gap-3 text-sm text-on-surface-variant">
+            <BookOpen
+              size={18}
+              className="text-primary"
+              aria-hidden="true"
+            />
+            <span className="text-2xl font-bold tabular-nums text-on-surface">
+              {singers.length}
+            </span>
+            <span>{t.count}</span>
           </div>
         </header>
 
-        {/* 歌手收藏区域 */}
-        <section className="mt-10 sm:mt-14" aria-label={t.title}>
-          <div className="mb-7 flex flex-col gap-3 border-b border-[var(--md-sys-color-outline-variant)] pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+        {/* 歌手列表（开放式无卡片） */}
+        <section className="pt-4" aria-label={t.title}>
+          <div className="mb-4 flex flex-col gap-3 border-b border-outline-variant pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-bold tracking-[0.16em] text-[var(--md-sys-color-primary)]">
-                {t.eyebrow}
-              </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              <h2 className="md3-headline font-semibold text-on-surface">
                 {t.collection}
               </h2>
+              <p className="md3-body mt-2 text-on-surface-variant">
+                {t.collectionDescription}
+              </p>
             </div>
-
-            <p className="text-sm text-[var(--md-sys-color-on-surface-variant)]">
-              {t.collectionDescription}
-            </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+          <div className="divide-y divide-outline-variant">
             {singers.map((singer, index) => {
               const theme = getSingerTheme(singer.themeId);
 
               return (
-                <Link
+                <article
                   key={singer.id}
-                  href={`/${locale}/encyclopedia/${singer.id}`}
-                  className="group relative isolate flex min-h-[510px] flex-col overflow-hidden rounded-[20px] bg-[var(--md-sys-color-surface-container-low)] p-5 transition-[background-color,transform] duration-300 hover:-translate-y-1 hover:bg-[var(--md-sys-color-surface-container)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--md-sys-color-primary)] sm:min-h-[540px] sm:p-6"
-                  style={{
-                    backgroundImage: `linear-gradient(155deg, ${theme.seed}16 0%, transparent 46%)`,
-                  }}
+                  className="group flex flex-col gap-6 py-7 sm:flex-row sm:items-center"
                 >
-                  {/* 角色主题氛围 */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-35"
-                    style={{ backgroundColor: theme.seed }}
-                  />
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-24 -left-20 -z-10 h-56 w-56 rounded-full opacity-10 blur-3xl transition-opacity duration-500 group-hover:opacity-20"
-                    style={{ backgroundColor: theme.seed }}
-                  />
-
-                  {/* 编号与代表色 */}
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="text-xs font-bold tabular-nums tracking-[0.18em] text-[var(--md-sys-color-outline)]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <span
-                      className="h-3 w-3 rounded-full ring-4 ring-[var(--md-sys-color-surface-container)]"
-                      style={{ backgroundColor: theme.seed }}
-                      aria-label={theme.descriptions[locale]}
-                      title={theme.descriptions[locale]}
-                    />
-                  </div>
-
-                  {/* 官方角色立绘 */}
-                  <div className="relative z-10 mt-3 flex h-64 w-full items-end justify-center sm:h-72">
+                  {/* 角色立绘缩略 */}
+                  <Link
+                    href={`/${locale}/encyclopedia/${singer.id}`}
+                    className="relative flex h-44 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-surface-container-low sm:h-40 sm:w-40"
+                    style={{
+                      backgroundImage: `radial-gradient(circle at 50% 45%, ${theme.seed}20 0%, transparent 70%)`,
+                    }}
+                    aria-label={`${t.explore}: ${singer.names[locale]}`}
+                  >
                     <SingerArtwork
                       singerId={singer.id}
                       alt={singer.names[locale]}
-                      className="relative h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-                      sizes="(max-width: 640px) 85vw, (max-width: 1280px) 40vw, 28vw"
+                      className="relative h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, 160px"
                     />
-                  </div>
+                  </Link>
 
                   {/* 角色信息 */}
-                  <div className="relative z-10 mt-5 flex flex-1 flex-col">
-                    <p className="text-xs font-medium tracking-[0.12em] text-[var(--md-sys-color-on-surface-variant)]">
-                      {singer.romanizedName}
-                    </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="md3-label rounded-full bg-surface-container-high px-3 py-1 tabular-nums text-on-surface-variant">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                    <h3 className="mt-2 text-2xl font-bold tracking-tight text-[var(--md-sys-color-on-surface)] sm:text-3xl">
-                      {singer.names[locale]}
-                    </h3>
+                      <span className="md3-label inline-flex items-center gap-1.5 rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: theme.seed }}
+                          aria-hidden="true"
+                        />
+                        {singer.category[locale]}
+                      </span>
 
-                    <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)]">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: theme.seed }}
-                        aria-hidden="true"
-                      />
-                      {singer.category[locale]}
-                    </p>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-on-surface-variant">
+                        <CalendarDays size={14} aria-hidden="true" />
+                        {singer.releaseDate[locale]}
+                      </span>
+                    </div>
 
-                    <p className="mt-4 line-clamp-3 min-h-[4.5rem] text-sm leading-7 text-[var(--md-sys-color-on-surface-variant)]">
+                    <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h3 className="md3-title text-on-surface">
+                        {singer.names[locale]}
+                      </h3>
+                      <span className="text-xs font-medium tracking-[0.1em] text-on-surface-variant">
+                        {singer.romanizedName}
+                      </span>
+                    </div>
+
+                    <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-7 text-on-surface-variant">
                       {singer.introduction[locale]}
                     </p>
                   </div>
 
-                  {/* 卡片底部 */}
-                  <div className="relative z-10 mt-5 flex items-center justify-between gap-3 border-t border-[var(--md-sys-color-outline-variant)]/60 pt-4">
-                    <span className="flex min-w-0 items-center gap-2 text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                      <CalendarDays
-                        size={15}
-                        className="shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">
-                        {singer.releaseDate[locale]}
-                      </span>
-                    </span>
-
-                    <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] transition-[background-color,color,transform] duration-300 group-hover:translate-x-0.5 group-hover:bg-[var(--md-sys-color-primary)] group-hover:text-[var(--md-sys-color-on-primary)]"
-                      aria-hidden="true"
-                    >
-                      <ArrowRight size={19} />
-                    </span>
-                  </div>
-                </Link>
+                  {/* 操作按钮 */}
+                  <Link
+                    href={`/${locale}/encyclopedia/${singer.id}`}
+                    className="md3-state-layer md3-button inline-flex min-h-10 shrink-0 items-center justify-center gap-2 bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container"
+                  >
+                    {t.explore}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </article>
               );
             })}
           </div>
         </section>
 
         {/* 页面说明 */}
-        <footer className="mt-12 border-t border-[var(--md-sys-color-outline-variant)] pt-5 sm:mt-16">
-          <p className="text-xs leading-6 text-[var(--md-sys-color-on-surface-variant)]">
-            {t.note}
-          </p>
+        <footer className="mt-12 border-t border-outline-variant pt-5 sm:mt-16">
+          <p className="text-xs leading-6 text-on-surface-variant">{t.note}</p>
         </footer>
       </div>
     </main>
