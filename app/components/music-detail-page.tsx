@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import type { Locale } from "../lib/i18n";
-import type { MusicSong } from "../lib/music";
+import { getLocalizedVocals, type MusicSong } from "../lib/music";
 import { SongArtwork } from "./song-artwork";
 
 type MusicDetailPageProps = {
@@ -111,7 +111,7 @@ export function MusicDetailPage({
     },
     {
       label: t.vocals,
-      value: song.vocals.join(" / "),
+      value: getLocalizedVocals(song.vocals, locale).join(" / "),
       icon: Mic2,
     },
     {

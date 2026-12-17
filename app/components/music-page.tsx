@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 
 import {
+  getLocalizedVocals,
+  getVocalSearchTerms,
   musicEngineOptions,
   musicLanguageOptions,
   musicSongs,
@@ -149,7 +151,7 @@ export function MusicPage({ locale }: MusicPageProps) {
           song.title,
           ...song.aliases,
           ...song.creators,
-          ...song.vocals,
+          ...song.vocals.flatMap(getVocalSearchTerms),
           ...song.tags,
           ...song.engines,
         ]
@@ -434,7 +436,7 @@ export function MusicPage({ locale }: MusicPageProps) {
                       <strong className="font-semibold text-on-surface">
                         {t.vocals}
                       </strong>{" "}
-                      / {song.vocals.join(", ")}
+                      / {getLocalizedVocals(song.vocals, locale).join(", ")}
                     </span>
                   </div>
                 </div>
